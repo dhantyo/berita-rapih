@@ -6,8 +6,8 @@ Read Indonesian news without ads or pop-ups, with articles that are split over s
 
 Chrome for Android doesn't let you install extensions, but **Edge** and **Firefox** do, and Berita Rapih is an official extension in both.
 
-1. Install [Edge](https://play.google.com/store/apps/details?id=com.microsoft.emmx) (or Firefox, once Mozilla has approved the listing) from the Play Store.
-2. In that browser, open the [Edge Add-ons page](https://microsoftedge.microsoft.com/addons/detail/bhdciokajcobbbajokfomgjoonofcdbj) and tap **Get**.
+1. Install [Edge](https://play.google.com/store/apps/details?id=com.microsoft.emmx) or [Firefox](https://play.google.com/store/apps/details?id=org.mozilla.firefox) from the Play Store.
+2. In that browser, open Berita Rapih's store page and add it: in Edge, the [Edge Add-ons page](https://microsoftedge.microsoft.com/addons/detail/bhdciokajcobbbajokfomgjoonofcdbj) (tap **Get**); in Firefox, the [Firefox Add-ons page](https://addons.mozilla.org/firefox/addon/berita-rapih/) (tap **Add to Firefox**).
 3. Open news articles as usual. Berita Rapih runs on its own and updates itself.
 
 **So links from WhatsApp open clean too:** make that browser your default (**Settings → Apps → Default apps → Browser app**; names differ a little per phone).

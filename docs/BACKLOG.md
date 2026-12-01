@@ -7,7 +7,7 @@ Work queued for the weekly run ([MAINTAINING.md](MAINTAINING.md)). One line per 
 ### First: after 0.8.0 (released 2026-11-19)
 
 1. Done on 2026-11-19: Chrome 0.8.0 resent (the release run's upload was refused while 0.7.0 was in review); the API could upload but not publish it until the new permissions were justified, so the user filled in the justifications and submitted it from the dashboard. Check it went live (the store page's "Version" line). Next time a release adds a permission, the user fills in its justification before the release, or the upload stays a draft.
-2. Firefox 0.8.0 and Edge 0.8.0 were uploaded automatically on 2026-11-19 and are in review. Check both went live (and that Firefox approved its listing: then switch on `STORE.firefox`, see below).
+2. Edge: 0.10.0 was uploaded and published on 2026-11-27 but the store still showed 0.9.0 (named Sapu Berita) on 2026-12-01. Check it went live; if not by 2026-12-04, look in Partner Center. (Firefox is live at 0.10.0 and switched on in 0.10.1.)
 3. Two weeks after 0.7.0 (from 2026-12-02), if the old Tally sheet is quiet, tell the user the Tally form can be deleted.
 
 ### Other items
@@ -18,7 +18,6 @@ Work queued for the weekly run ([MAINTAINING.md](MAINTAINING.md)). One line per 
 - **Empty template rows keep arriving in the form sheet.** Every field is the literal placeholder (`{kind}`, `{url}`…), five so far (2026-11-20 to 2026-11-30, all recorded `wontfix`). The app always fills the fields, so something sends the raw prefill link (a link preview, crawler or someone opening the form address by hand). Check where the unfilled address is exposed and whether the form can reject placeholder rows. Source: g:11/20/2026 21:39:45, g:11/30/2026 6:05:34.
 - **Extension popup: first real use on a phone.** Kiwi and Edge for Android open the popup as a sheet or page, Firefox for Android as a tab; the permission prompt for "Tawarkan…" also differs per browser. Check each once after 0.8.0 is in the stores. Source: maintainer, 2026-11-19.
 - **DW www pages: inline photos are empty.** On www.dw.com the photos in the middle of an article are lazy: until scrolled to, the live page has `<img src="">`, so the clean view shows their caption only (amp.dw.com is fine since the weekly run of 2026-11-20). The URLs survive only as a template (`data-url=".../<id>_${formatId}.jpg"`) in the server HTML and in `window.__APP_STATE__`. Options: a rule option to read images from that template (format 906 is 1110px wide), or send www readers to the amp page. Source: maintainer, 2026-11-20.
-- **Firefox listing approved → switch it on:** set `STORE.firefox` in `site/index.html` to https://addons.mozilla.org/firefox/addon/sapu-berita/, add it to README.md and docs/install-android.md, release. Check the AMO status first (`curl -s https://addons.mozilla.org/api/v5/addons/addon/sapu-berita/`). Source: maintainer.
 - **Canary: a one-off 5xx from a site fails the whole run.** On 2026-11-23 one Kumparan sample answered HTTP 500 in CI while the other sample passed and it read fine on a rerun. Consider treating a 5xx as a warning, or retrying it once, so the canary only goes red for real breakage (a CI tooling change, so weekly). Source: maintainer, 2026-11-23.
 
 ## Pinned by the user

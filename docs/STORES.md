@@ -8,7 +8,7 @@ The extension is listed in three stores. Each store installs it in one click and
 | Microsoft Edge Add-ons | Edge | free | `berita-rapih-extension-X.Y.Z.zip` |
 | Firefox Add-ons (AMO) | Firefox on desktop and Android | free | `berita-rapih-firefox-X.Y.Z.zip`, plus `berita-rapih-source-X.Y.Z.zip` as the source |
 
-When a listing goes live, put its URL in `STORE` near the top of the script in `site/index.html` (buttons and mentions for a store without a URL stay hidden), and in README.md and docs/install-android.md. Live now: Chrome Web Store, Edge Add-ons (also on Edge for Android). Firefox: awaiting review.
+When a listing goes live, put its URL in `STORE` near the top of the script in `site/index.html` (buttons and mentions for a store without a URL stay hidden), and in README.md and docs/install-android.md. Live now: Chrome Web Store, Edge Add-ons (also on Edge for Android), Firefox Add-ons at https://addons.mozilla.org/firefox/addon/berita-rapih/ (desktop and Android; the listing's slug is `berita-rapih`, its add-on ID is still `sapu-berita@dhantyo.github.io`).
 
 All three come from the GitHub release assets. Listing images live in `docs/store/` and are redrawn with `node tools/store-assets.ts`, which also draws the extension icons. The privacy policy is at https://dhantyo.github.io/berita-rapih/privacy.html (`site/privacy.html`).
 

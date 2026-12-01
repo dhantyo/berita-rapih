@@ -4,6 +4,10 @@ Versions follow [semver](https://semver.org): MAJOR.MINOR.PATCH. While the versi
 
 The first four releases were published as 0.1.0-beta.1 to beta.4 and renamed on 2026-11-13 to the scheme below; the app files inside those releases still report their original beta names.
 
+## [Unreleased]
+
+- Berita Rapih is now on **Firefox Add-ons**, for Firefox on computers and on Android. The install page shows the Firefox buttons and steps.
+
 ## [0.10.0] - 2026-11-27
 
 - **Sapu Berita is now Berita Rapih.** Same app, new name: "Beritanya saja. Tanpa berantakan." The floating button is now called **Rapih**, and the note at the end of an article says "gangguan dibuang". Settings, bookmarks and installed copies keep working; the project moved to github.com/dhantyo/berita-rapih and the install page to dhantyo.github.io/berita-rapih.
