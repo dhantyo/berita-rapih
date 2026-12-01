@@ -9,7 +9,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/dhantyo/berita-rapih?label=release&color=b07a12)](https://github.com/dhantyo/berita-rapih/releases/latest) [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/cnpcdeijcckcobfngmglmdfgfcdlnglc?label=chrome%20web%20store&color=b07a12)](https://chromewebstore.google.com/detail/cnpcdeijcckcobfngmglmdfgfcdlnglc) [![CI](https://img.shields.io/github/actions/workflow/status/dhantyo/berita-rapih/ci.yml?branch=master&label=tests)](https://github.com/dhantyo/berita-rapih/actions/workflows/ci.yml) [![License: GPL-3.0](https://img.shields.io/github/license/dhantyo/berita-rapih?color=5c5c5c)](LICENSE)
 
-### [Install page](https://dhantyo.github.io/berita-rapih/) · [Chrome](https://chromewebstore.google.com/detail/cnpcdeijcckcobfngmglmdfgfcdlnglc) · [Edge](https://microsoftedge.microsoft.com/addons/detail/bhdciokajcobbbajokfomgjoonofcdbj) · [Android](docs/install-android.md) · [iPhone, iPad, Mac](docs/install-apple.md)
+### [Install page](https://dhantyo.github.io/berita-rapih/) · [Chrome](https://chromewebstore.google.com/detail/cnpcdeijcckcobfngmglmdfgfcdlnglc) · [Edge](https://microsoftedge.microsoft.com/addons/detail/bhdciokajcobbbajokfomgjoonofcdbj) · [Firefox](https://addons.mozilla.org/firefox/addon/berita-rapih/) · [Android](docs/install-android.md) · [iPhone, iPad, Mac](docs/install-apple.md)
 
 </div>
 
@@ -70,8 +70,8 @@ The **Asli** (Original) button always takes you back to the publisher's page.
 
 | Device | How it works | Get it |
 |---|---|---|
-| 💻 **Computer**<br><sub>Chrome, Brave, Opera, Vivaldi, Edge</sub> | An extension that runs automatically on every supported article and updates itself. | [Chrome](https://chromewebstore.google.com/detail/cnpcdeijcckcobfngmglmdfgfcdlnglc)<br>[Edge](https://microsoftedge.microsoft.com/addons/detail/bhdciokajcobbbajokfomgjoonofcdbj) |
-| 🤖 **Android** | The same extension, in Edge (or Firefox, once Mozilla approves it). Chrome for Android doesn't allow extensions; there you can use a bookmark instead. | [Android guide](docs/install-android.md) |
+| 💻 **Computer**<br><sub>Chrome, Brave, Opera, Vivaldi, Edge, Firefox</sub> | An extension that runs automatically on every supported article and updates itself. | [Chrome](https://chromewebstore.google.com/detail/cnpcdeijcckcobfngmglmdfgfcdlnglc)<br>[Edge](https://microsoftedge.microsoft.com/addons/detail/bhdciokajcobbbajokfomgjoonofcdbj)<br>[Firefox](https://addons.mozilla.org/firefox/addon/berita-rapih/) |
+| 🤖 **Android** | The same extension, in Edge or Firefox. Chrome for Android doesn't allow extensions; there you can use a bookmark instead. | [Android guide](docs/install-android.md) |
 | 📱 **iPhone, iPad** | A Safari bookmark today, an Apple Shortcut (Share → Berita Rapih) soon. Always the latest version. | [Apple guide](docs/install-apple.md) |
 | 🍎 **Mac with Safari** | One button in Safari's Favourites bar. Always the latest version. | [Apple guide](docs/install-apple.md) |
 

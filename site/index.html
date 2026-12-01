@@ -202,17 +202,14 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--rule); color: var(--m
     <div class="panel" role="tabpanel" data-panel="android" hidden>
       <div>
         <h3 data-t="androidTitle">Di Android, install lewat Edge atau Firefox</h3>
-        <p class="why" data-t="androidWhy">Chrome versi Android tidak mengizinkan user untuk memasang extension. Edge dan Firefox mengizinkannya, dan Berita Rapih sudah tersedia sebagai extension resmi di kedua browser tersebut.</p>
-        <p class="why" data-t="androidChrome">Ingin tetap memakai Chrome? Berita Rapih juga bisa dipasang di Chrome sebagai bookmark khusus. <a class="inline" href="#pakai-chrome">Lihat caranya di bawah</a>.</p>
-        <p class="tip" data-t="androidTip"><b>Supaya link dari WhatsApp juga langsung tampil bersih</b>, jadikan Edge atau Firefox sebagai browser utama di HP kamu. Caranya: buka <b>Setelan → Aplikasi → Aplikasi default → Aplikasi browser</b>, lalu pilih browser tersebut. Nama menunya bisa sedikit berbeda di tiap HP.</p>
+        <p class="why" data-t="androidWhy">Chrome versi Android tidak mengizinkan user untuk memasang extension, tetapi Edge dan Firefox mengizinkannya. Ketuk salah satu tombol di bawah ini untuk memasang Berita Rapih di browser tersebut.</p>
+        <p class="btns big"><a class="ghost" data-store="edge" data-app="com.microsoft.emmx" data-t="addEdge">Tambahkan ke Edge</a> <a class="ghost" data-store="firefox" data-app="org.mozilla.firefox" data-t="addFirefox">Tambahkan ke Firefox</a></p>
+        <p class="why" data-t="android3">Kalau browser tersebut belum ada di HP kamu, Play Store akan terbuka lebih dulu. Setelah browser-nya ter-install, ketuk tombolnya sekali lagi. Begitu Berita Rapih terpasang, buka artikel berita seperti biasa dan Berita Rapih akan langsung bekerja.</p>
       </div>
-      <ol class="steps">
-        <li><span data-t="android1" data-have="android1Have">Install <b>Edge</b> atau <b>Firefox</b> dari Play Store.</span>
-          <span class="btns" data-hide-have><a class="ghost" href="https://play.google.com/store/apps/details?id=com.microsoft.emmx" data-t="playEdge">Edge di Play Store</a> <a class="ghost" href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" data-store-needs="firefox" data-t="playFirefox">Firefox di Play Store</a></span></li>
-        <li><span data-t="android2">Buka halaman ini di browser tersebut, lalu tambahkan Berita Rapih.</span>
-          <span class="btns"><a class="ghost" data-store="edge" data-t="addEdge">Tambahkan ke Edge</a> <a class="ghost" data-store="firefox" data-t="addFirefox">Tambahkan ke Firefox</a></span></li>
-        <li data-t="android3">Setelah itu, buka artikel berita seperti biasa dan Berita Rapih akan langsung bekerja.</li>
-      </ol>
+      <div>
+        <p class="tip" data-t="androidTip"><b>Supaya link dari WhatsApp juga langsung tampil bersih</b>, jadikan Edge atau Firefox sebagai browser utama di HP kamu. Caranya: buka <b>Setelan → Aplikasi → Aplikasi default → Aplikasi browser</b>, lalu pilih browser tersebut. Nama menunya bisa sedikit berbeda di tiap HP.</p>
+        <p class="why" data-t="androidChrome">Ingin tetap memakai Chrome? Berita Rapih juga bisa dipasang di Chrome sebagai bookmark khusus. <a class="inline" href="#pakai-chrome">Lihat caranya di bawah</a>.</p>
+      </div>
 
       <div class="span alt" id="pakai-chrome">
         <div>
@@ -372,7 +369,7 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--rule); color: var(--m
   var STORE = {
     chrome: 'https://chromewebstore.google.com/detail/cnpcdeijcckcobfngmglmdfgfcdlnglc',
     edge: 'https://microsoftedge.microsoft.com/addons/detail/bhdciokajcobbbajokfomgjoonofcdbj',
-    firefox: '' // https://addons.mozilla.org/firefox/addon/sapu-berita/ once Mozilla approves it
+    firefox: 'https://addons.mozilla.org/firefox/addon/berita-rapih/'
   };
 
   var EN = {
@@ -384,16 +381,12 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--rule); color: var(--m
     install: 'How to install Berita Rapih', computerTab: 'Computer',
     androidTitle: 'On Android, install it through Edge or Firefox',
     androidTitleNoFx: 'On Android, install it through Edge',
-    androidWhy: 'Chrome for Android doesn\'t let users install extensions. Edge and Firefox do, and Berita Rapih is available as an official extension in both of them.',
-    androidWhyNoFx: 'Chrome for Android doesn\'t let users install extensions. Edge does, and Berita Rapih is available there as an official extension. (The Firefox version is still being reviewed.)',
+    androidWhy: 'Chrome for Android doesn\'t let users install extensions, but Edge and Firefox do. Tap one of the buttons below to add Berita Rapih to that browser.',
+    androidWhyNoFx: 'Chrome for Android doesn\'t let users install extensions, but Edge does. Tap the button below to add Berita Rapih to Edge.',
     androidTip: '<b>So links from WhatsApp open clean too</b>, make Edge or Firefox your phone\'s default browser: open <b>Settings → Apps → Default apps → Browser app</b> and pick it. The menu names can differ a little from phone to phone.',
     androidTipNoFx: '<b>So links from WhatsApp open clean too</b>, make Edge your phone\'s default browser: open <b>Settings → Apps → Default apps → Browser app</b> and pick Edge. The menu names can differ a little from phone to phone.',
-    android1: 'Install <b>Edge</b> or <b>Firefox</b> from the Play Store.', android1NoFx: 'Install <b>Edge</b> from the Play Store.',
-    android1Have: 'You\'re already using {b}, so go straight to the next step.',
-    playEdge: 'Edge on the Play Store', playFirefox: 'Firefox on the Play Store',
-    android2: 'Open this page in that browser, then add Berita Rapih.', android2NoFx: 'Open this page in Edge, then add Berita Rapih.',
     addEdge: 'Add to Edge', addFirefox: 'Add to Firefox', addChrome: 'Add to Chrome',
-    android3: 'Then open news articles as usual, and Berita Rapih gets to work straight away.',
+    android3: 'If you don\'t have that browser yet, the Play Store opens first. Once it\'s installed, tap the button again. When Berita Rapih is added, open news articles as usual and it gets to work straight away.',
     androidChrome: 'Want to keep using Chrome? Berita Rapih also works in Chrome as a special bookmark. <a class="inline" href="#pakai-chrome">See how below</a>.',
     chromeTitle: 'If you\'d rather keep using Chrome',
     chromeWhy: 'You can still use Berita Rapih in Chrome through a special bookmark. The difference: it doesn\'t run on its own, so you run the bookmark each time you open an article.',
@@ -447,11 +440,8 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--rule); color: var(--m
   ID.ctaAny = 'Pasang gratis'; ID.ctaEdge = 'Tambahkan ke Edge'; ID.ctaChrome = 'Tambahkan ke Chrome'; ID.ctaFirefox = 'Tambahkan ke Firefox';
   ID.ctaAndroid = 'Pasang di Android'; ID.ctaIphone = 'Pasang di iPhone'; ID.ctaSafari = 'Pasang di Safari';
   ID.androidTitleNoFx = 'Di Android, install lewat Edge';
-  ID.androidWhyNoFx = 'Chrome versi Android tidak mengizinkan user untuk memasang extension. Edge mengizinkannya, dan Berita Rapih sudah tersedia di sana sebagai extension resmi. (Versi untuk Firefox masih ditinjau.)';
+  ID.androidWhyNoFx = 'Chrome versi Android tidak mengizinkan user untuk memasang extension, tetapi Edge mengizinkannya. Ketuk tombol di bawah ini untuk memasang Berita Rapih di Edge.';
   ID.androidTipNoFx = '<b>Supaya link dari WhatsApp juga langsung tampil bersih</b>, jadikan Edge sebagai browser utama di HP kamu. Caranya: buka <b>Setelan → Aplikasi → Aplikasi default → Aplikasi browser</b>, lalu pilih Edge. Nama menunya bisa sedikit berbeda di tiap HP.';
-  ID.android1NoFx = 'Install <b>Edge</b> dari Play Store.';
-  ID.android1Have = 'Kamu sudah memakai {b}, jadi langsung saja ke langkah berikutnya.';
-  ID.android2NoFx = 'Buka halaman ini di Edge, lalu tambahkan Berita Rapih.';
   ID.bmTitleOr = 'Atau: bookmark di Safari';
   ID.copied = 'Tersalin. Lanjut ke langkah 2.';
   ID.copyFail = 'Gagal menyalin. Tekan lama tombol di bawah, lalu salin link-nya.';
@@ -471,7 +461,6 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--rule); color: var(--m
   var iPadOS = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
   var device = /Android/.test(ua) ? 'android' : /iPhone|iPad|iPod/.test(ua) || iPadOS ? 'iphone' : 'computer';
   var browser = /EdgA?\/|EdgiOS/.test(ua) ? 'edge' : /Firefox\/|FxiOS/.test(ua) ? 'firefox' : /Chrome\/|CriOS/.test(ua) ? 'chrome' : /Safari\//.test(ua) ? 'safari' : 'other';
-  var names = { edge: 'Edge', firefox: 'Firefox' };
   var hasExt = function (b) { return (b === 'edge' || b === 'firefox' || b === 'chrome') && !!STORE[b]; };
   var heroKey = 'ctaAny', heroHref = '#pasang';
   if (device === 'iphone') heroKey = 'ctaIphone';
@@ -482,17 +471,10 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--rule); color: var(--m
   else if (browser === 'safari') heroKey = 'ctaSafari';
   var hero = document.getElementById('hero-cta');
   hero.dataset.t = heroKey; hero.href = heroHref;
-  // Already in Edge/Firefox on Android: step 1 (get the browser) is done.
-  var haveBrowser = device === 'android' && (browser === 'edge' || browser === 'firefox') && hasExt(browser);
 
   function applyLang() {
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach(function (el) { el.innerHTML = t(el.dataset.t); });
-    if (haveBrowser) {
-      var s = document.querySelector('[data-have]');
-      s.textContent = t(s.dataset.have).replace('{b}', names[browser]);
-      document.querySelector('[data-hide-have]').hidden = true;
-    }
     var bmTitle = document.querySelector('[data-t="bmTitle"]');
     if (bmTitle && ICLOUD_SHORTCUT) bmTitle.textContent = t('bmTitleOr');
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
@@ -508,6 +490,9 @@ footer { padding: 32px 0 48px; border-top: 1px solid var(--rule); color: var(--m
     var s = a.dataset.store;
     if (!STORE[s]) { a.hidden = true; return; }
     a.href = STORE[s];
+    // On Android, open the store page in that browser's app (or its Play Store page if it isn't installed),
+    // since Chrome there can't install extensions. The visitor's own browser just follows the link.
+    if (device === 'android' && a.dataset.app && s !== browser) a.href = 'intent://' + STORE[s].replace(/^https:\/\//, '') + '#Intent;scheme=https;package=' + a.dataset.app + ';end';
     if (s === browser && !a.classList.contains('inline')) { a.classList.remove('ghost'); a.classList.add('cta'); }
   });
   document.querySelectorAll('[data-store-needs]').forEach(function (el) { if (!STORE[el.dataset.storeNeeds]) el.hidden = true; });
