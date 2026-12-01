@@ -6,7 +6,8 @@ The first four releases were published as 0.1.0-beta.1 to beta.4 and renamed on 
 
 ## [Unreleased]
 
-- Berita Rapih is now on **Firefox Add-ons**, for Firefox on computers and on Android. The install page shows the Firefox buttons and steps.
+- Berita Rapih is now on **Firefox Add-ons**, for Firefox on computers and on Android.
+- Install page, Android: two buttons, **Tambahkan ke Edge** and **Tambahkan ke Firefox**, open Berita Rapih's page straight in that browser (or its Play Store page if it isn't installed yet), instead of three steps.
 
 ## [0.10.0] - 2026-11-27
 
