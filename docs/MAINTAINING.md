@@ -2,18 +2,18 @@
 
 This is the runbook for the scheduled maintenance runs. Each run starts in a fresh session that remembers nothing of earlier runs, so this file is the handover. Read it once at the start of a run. Then open other docs only when the task needs them: grep first, and read only the lines you need. Reading costs the same budget that fixing does.
 
-There are two runs:
+There are two runs. Both are Claude Code scheduled tasks that run in the cloud (claude.ai/code), each in a fresh sandbox with the Google Drive and Sheets connectors; the user's own PC is not needed. The task's prompt covers sandbox setup (checkout, `npm ci`, saved pages, browser) and how to report without push notifications; this file is the job itself.
 
 | Run | When | What it does | Supervision |
 |---|---|---|---|
-| **Daily** | every morning | fixes broken sites and small bugs, then ships a patch | none, automatic |
-| **Weekly** | Friday after 20:00 CET, just after the user's weekly token budget resets | additions, features, anything bigger | the user reviews and approves the PR |
+| **Daily** | every day, 06:06 UTC | fixes broken sites and small bugs, then ships a patch | none, automatic |
+| **Weekly** | Friday 20:15 UTC, just after the user's weekly token budget resets | additions, features, anything bigger | the user reviews and approves the PR |
 
 ## Where things are
 
-- **Checkout:** `Y:\Documents\3_Play\Indonesian News Overlay`, branch `master`. It is on an exFAT drive:
-  - `git worktree` fails there ("dubious ownership"). If you need an isolated copy, clone into a temp folder.
-  - Never change the global git config or system settings.
+- **Checkout:** the cloud sandbox's clone of `dhantyo/berita-rapih` (usually `/home/user/berita-rapih`), branch `master`. Never change the global git config or system settings.
+  - Browser for `inspect` and the live checks: the sandbox's preinstalled Chromium under `/opt/pw-browsers/`; export `CHROME_PATH` to its `chrome` executable.
+  - When run by hand on the user's Windows PC instead, the checkout is `Y:\Documents\3_Play\Indonesian News Overlay` on an exFAT drive: `git worktree` fails there ("dubious ownership"), and git commands in `.saved-pages/` need `-c safe.directory=<that folder>`.
 - **Docs:**
   - [ARCHITECTURE.md](ARCHITECTURE.md): the pipeline.
   - [RULES.md](RULES.md): writing and fixing site rules.
@@ -38,7 +38,7 @@ There are two runs:
 1. **Reader feedback sheets.** Read them with the Google Drive connector's `read_file_content` (the Sheets connector has no access to them); the run prompt gives their file IDs.
    - **The Google Form's sheet** (0.7 and later): columns Timestamp, kind, url, site, version, platform, note, detail. `kind` is `report`, `site`, `idea` or `edit`. An `edit` row is a reader's change from Atur isi artikel: `detail` holds their personal rule as JSON (`add`/`remove` selectors or `t:`/`i:` fingerprints, `fields`), or a draft site rule for a new site. Several readers sending the same change for one outlet is a strong sign the official rule should change. Its ID in `triage.tsv` is `g:` plus the Timestamp.
    - **The old Tally sheet** (0.6.3 and older still send there until they update): columns Submission ID, Respondent ID, Submitted at, url, site, version, platform, note, screenshot link, extra comment. Retire it once it has been quiet for two weeks after the 0.7 release: say so in the report; the user deletes the form.
-   - Our triage log is `triage.tsv` in the private repo, checked out at `.saved-pages/` (`npm run fixtures:pull` clones it). Columns: submission ID, date, status (`fixed`, `weekly`, `duplicate`, `cannot-reproduce`, `wontfix`), a one-line summary, and a link to the commit or backlog entry. Commit and push it there with `git -c safe.directory=<that folder> …` (exFAT).
+   - Our triage log is `triage.tsv` in the private repo, checked out at `.saved-pages/` (`npm run fixtures:pull` clones it). Columns: submission ID, date, status (`fixed`, `weekly`, `duplicate`, `cannot-reproduce`, `wontfix`), a one-line summary, and a link to the commit or backlog entry. Commit and push it there (on the Windows PC, with `git -c safe.directory=<that folder> …`, because of exFAT).
    - A submission is new if its ID is not in `triage.tsv` yet.
    - Test rows (note says test or setup) are not feedback: record them as `wontfix`.
    - The `note` field is the text the app built from what the reader picked and typed on the feedback page; the kind of feedback is in it.
