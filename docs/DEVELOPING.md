@@ -60,7 +60,7 @@ Android APK: `cd apps/android && ./gradlew assembleDebug`.
 ## Releasing
 
 1. While working, note each user-visible change under `## [Unreleased]` at the top of `CHANGELOG.md`.
-2. `npm run release -- 0.3.4` sets the version in `package.json` (the extension, the APK and the Shortcut all read it), dates the changelog section, builds, runs every check, commits, pushes, and pushes the one tag `v0.3.4` (tags go one at a time: GitHub starts no build when more than three tags are pushed together). `--dry-run` stops after the checks and changes nothing.
+2. `npm run release -- 0.3.4` sets the version in `package.json` (the extension, the APK and the Shortcut all read it), dates the changelog section, builds, runs every check, commits and pushes `master`. It pushes no tag: the **Tag release** workflow (`.github/workflows/tag-release.yml`) sees a version on `master` that has no tag yet, creates `v0.3.4` and starts CI on it. That way a release works from a cloud session, which can push branches but not tags. Don't push release tags by hand. `--dry-run` stops after the checks and changes nothing.
 3. CI builds and signs everything and publishes a GitHub Release with the APK, the extension zip and the Shortcut script. Versions with a `-` suffix are marked pre-release.
 4. CI also publishes the **release channel** to GitHub Pages: `update.json` (latest version and per-platform update links) and `rules.json` (site rules). Installed copies read both once a day: a newer version shows an "update available" bar in the reader; newer rules apply silently, so most site fixes need no app update. It also carries the Apple core (`berita-rapih.js`), which the Shortcut and the Safari bookmark download on every run, and the install page (`site/`).
 

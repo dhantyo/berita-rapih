@@ -3,6 +3,8 @@ name: CI
 on:
   push:
   pull_request:
+  # Started on a release tag by tag-release.yml (a tag pushed with GITHUB_TOKEN starts nothing by itself).
+  workflow_dispatch:
 
 jobs:
   check:
