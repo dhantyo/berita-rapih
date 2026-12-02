@@ -8,7 +8,7 @@ Work queued for the weekly run ([MAINTAINING.md](MAINTAINING.md)). One line per 
 
 1. Done on 2026-11-19: Chrome 0.8.0 resent (the release run's upload was refused while 0.7.0 was in review); the API could upload but not publish it until the new permissions were justified, so the user filled in the justifications and submitted it from the dashboard. Check it went live (the store page's "Version" line). Next time a release adds a permission, the user fills in its justification before the release, or the upload stays a draft.
 2. Edge: 0.10.0 was uploaded and published on 2026-11-27 but the store still showed 0.9.0 (named Sapu Berita) on 2026-12-01. Check it went live; if not by 2026-12-04, look in Partner Center. (Firefox is live at 0.10.0 and switched on in 0.10.1.)
-3. Two weeks after 0.7.0 (from 2026-12-02), if the old Tally sheet is quiet, tell the user the Tally form can be deleted.
+3. Tell the user the old Tally form can be deleted: on 2026-12-02 (two weeks after 0.7.0) its sheet held no submissions at all.
 
 ### Other items
 
