@@ -4,8 +4,9 @@
 // 2. Sets the version in package.json and package-lock.json, and turns "## [Unreleased]" into
 //    "## [0.3.4] - <today>".
 // 3. Builds and runs every check (typecheck + tests).
-// 4. Commits "Release 0.3.4", pushes master, then creates and pushes the one tag v0.3.4 (CI builds,
-//    signs and publishes from the tag; tags go one at a time, see docs/DEVELOPING.md).
+// 4. Commits "Release 0.3.4" and pushes master. The Tag release workflow (.github/workflows/tag-release.yml)
+//    then creates the tag v0.3.4 and starts CI on it, which builds, signs and publishes. This script pushes no
+//    tag, so it works where tags can't be pushed (cloud sessions).
 //
 // Add --dry-run to stop after step 3 and put every file back as it was.
 import { execSync } from 'node:child_process';
@@ -75,6 +76,4 @@ if (dryRun) {
 
 sh(`git commit -q -am "Release ${version}" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"`);
 sh('git push -q');
-sh(`git tag -a v${version} -m "Berita Rapih ${version}"`);
-sh(`git push -q origin v${version}`);
-console.log(`v${version} pushed; CI builds and publishes it (gh run list).`);
+console.log(`Release ${version} pushed to master; the Tag release workflow tags v${version} and starts CI on it (gh run list).`);

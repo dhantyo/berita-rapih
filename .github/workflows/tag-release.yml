@@ -1,0 +1,48 @@
+name: Tag release
+
+# Turns a release commit on master into a release. `npm run release -- X.Y.Z` only bumps the version, dates the
+# changelog and pushes master; this workflow then creates the tag vX.Y.Z and starts CI on it, which builds, signs,
+# publishes the GitHub Release, the release channel and the store uploads. It exists because cloud sessions may
+# push branches but not tags. A tag pushed with GITHUB_TOKEN starts no workflow by itself, so CI is started with
+# workflow_dispatch on the tag, which GitHub does allow.
+# Runs on every push to master and does nothing unless package.json holds a version that has no tag yet and
+# CHANGELOG.md has a dated section for it. Can also be run by hand: Actions → Tag release → Run workflow.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency: tag-release
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Tag the version and start CI on it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          T="v$V"
+          git fetch -q --tags
+          if git rev-parse -q --verify "refs/tags/$T" >/dev/null; then
+            echo "$T already exists; nothing to do."
+            exit 0
+          fi
+          if ! grep -q "^## \[$V\] - " CHANGELOG.md; then
+            echo "::warning::package.json says $V but CHANGELOG.md has no dated section for it; not tagging."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$T" -m "Berita Rapih $V"
+          git push origin "$T"
+          gh workflow run ci.yml --ref "$T"
+          echo "Tagged $T at $(git rev-parse --short HEAD) and started CI on it." >> "$GITHUB_STEP_SUMMARY"
