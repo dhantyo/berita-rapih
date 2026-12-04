@@ -290,7 +290,9 @@ export function renderOverlay(doc: Document, initial: Article, opts: OverlayOpti
     if (meta.childNodes.length) head.append(meta);
 
     if (settings.hero && m.image && !startsWithImage(article.content)) {
-      head.append(h(doc, 'figure', { class: 'hero' }, h(doc, 'img', { src: m.image, alt: '' })));
+      const hero = h(doc, 'figure', { class: 'hero' }, h(doc, 'img', { src: m.image, alt: '' }));
+      if (m.imageCaption) hero.append(h(doc, 'figcaption', {}, m.imageCaption));
+      head.append(hero);
     }
 
     article.content.classList.add('content');

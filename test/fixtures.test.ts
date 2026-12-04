@@ -12,7 +12,7 @@ interface Fixture {
   url: string;
   pages: Record<string, string>;
   /** absent: text that must not survive, e.g. a related-story card that slipped through once. */
-  expect: { ok: boolean; source?: string; pages?: number; chars?: number; absent?: string[] };
+  expect: { ok: boolean; source?: string; pages?: number; chars?: number; absent?: string[]; imageCaption?: string };
 }
 
 const FIXTURES = join(import.meta.dirname, 'fixtures');
@@ -61,6 +61,8 @@ describe.skipIf(!cases.length)('fixtures', () => {
     expect(text.replace(/\s+/g, ' ').trim().length).toBeGreaterThan((fx.expect.chars ?? 0) * 0.9);
     for (const junk of JUNK) expect(text).not.toMatch(junk);
     for (const gone of fx.expect.absent ?? []) expect(text).not.toContain(gone);
+    // The main photo's caption printed outside the body (rule.heroCaption) starts with this.
+    if (fx.expect.imageCaption) expect(result.article.meta.imageCaption ?? '').toMatch(new RegExp('^' + fx.expect.imageCaption));
     // Brave Shields hides <strong> on some news domains, even inside our Shadow DOM.
     expect(result.article.content.querySelector('strong')).toBeNull();
   });

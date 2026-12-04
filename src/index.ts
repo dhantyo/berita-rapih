@@ -10,6 +10,7 @@ import { clean, dropPatterns, isDroppedText } from './clean/index.ts';
 import { sanitize } from './clean/sanitize.ts';
 import { prependMainVideo } from './clean/embeds.ts';
 import { genericRuleFor } from './newsite.ts';
+import { collapse, safeQuery, textKey } from './dom.ts';
 import { applyPersonal, applyPersonalContent, matchPersonalSite } from './personal.ts';
 
 export type { PersonalRule } from './personal.ts';
@@ -49,6 +50,9 @@ export async function run(ctx: Context, onProgress?: ProgressCallback): Promise<
             .filter((u, i, all): u is string => !!u && u !== masthead.src && all.indexOf(u) === i),
         }
       : { ...extracted, logoGround: extracted.logo ? groundForSrc(ctx.doc, extracted.logo) : undefined };
+    // The main photo's caption, where the site prints it beside the photo instead of in the page data (Tribun).
+    // Not for a photo the reader picked themselves: the caption belongs to the site's own one.
+    if (meta.image && rule.heroCaption && !ctx.personal?.fields?.image) meta.imageCaption = heroCaption(ctx.doc, rule.heroCaption);
     // A description that is itself a line the rules drop (Tribun's video pages: an app ad) is no description.
     if (meta.description && isDroppedText(meta.description, dropPatterns(rule, ctx.rules))) meta.description = undefined;
     const q = ctx.rules.common.quality;
@@ -89,6 +93,33 @@ export async function run(ctx: Context, onProgress?: ProgressCallback): Promise<
   }
 }
 
+/** Text of the first caption selector that matches with some text, capped to a caption's length. */
+function heroCaption(doc: Document, selectors: string[]): string | undefined {
+  for (const sel of selectors) {
+    const text = collapse(safeQuery(doc, sel)?.textContent);
+    if (text) return text.length > 600 ? `${text.slice(0, 599).trimEnd()}…` : text;
+  }
+  return undefined;
+}
+
+/**
+ * Some stories open with a copy of their headline as the first paragraph (Tribun: an italic `<p><em>` of the
+ * title). The headline is already shown above, so the copy goes. Only the first text block is looked at.
+ */
+export function dropTitleEcho(container: HTMLElement, title: string | undefined): number {
+  const want = textKey(title);
+  if (want.length < 15) return 0;
+  for (const el of container.querySelectorAll('p, h1, h2, h3, h4, h5, div')) {
+    if (el.closest('figure, blockquote') || el.querySelector('p, div, h1, h2, h3, h4, h5, img, figure')) continue;
+    const text = textKey(el.textContent);
+    if (!text) continue;
+    if (text !== want) return 0;
+    el.remove();
+    return 1;
+  }
+  return 0;
+}
+
 function finishArticle(
   container: HTMLElement,
   pages: number,
@@ -97,7 +128,7 @@ function finishArticle(
   source: Article['source'],
   ctx: Context,
 ): RunResult {
-  const swept = clean(container, rule, ctx.rules, adblockSelectors(ctx.rules, ctx.url.hostname), ctx.url);
+  const swept = clean(container, rule, ctx.rules, adblockSelectors(ctx.rules, ctx.url.hostname), ctx.url) + dropTitleEcho(container, meta.title);
   if (meta.video) prependMainVideo(container, meta.video);
   const content = sanitize(container);
   applyPersonalContent(content, ctx.personal, ctx.doc);

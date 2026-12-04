@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import Ajv from 'ajv';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { bodyFromMarks, buildNewSiteNote, draftRule, genericRuleFor, mainDomain, needsNewSitePrompt, siteIdFor, withNewSite } from '../src/newsite.ts';
+import { bodyFromMarks, buildNewSiteNote, draftRule, genericRuleFor, mainDomain, needsNewSitePrompt, officialSite, siteIdFor, withNewSite } from '../src/newsite.ts';
 import { computeMarks } from '../src/render/editmodel.ts';
 import { generalisePath, matchPersonalSite, personalForPage, resetPersonal, editPersonal, type PersonalRule } from '../src/personal.ts';
 import { findRule } from '../src/rules/match.ts';
@@ -57,6 +57,10 @@ describe('boot decision: when the prompt shows', () => {
   });
   it('not on an outlet that has an official rule (its home page is no article, not unsupported)', () => {
     expect(needsNewSitePrompt({ ...base, url: u('https://demo.test/') })).toBe(false);
+  });
+  it('names the outlet for any page of a supported site, so the popup never treats it as new', () => {
+    expect(officialSite(rules, 'www.demo.test')?.id).toBeDefined();
+    expect(officialSite(rules, 'inilah.com')).toBeUndefined();
   });
   it('not on a site the reader already set up', () => {
     const mine: PersonalRule = { site: 'www.inilah.com', add: [], remove: [], updated: '2026-11-15', newSite: { domains: ['inilah.com'], articleUrl: '^/a/\\d+/?$', body: ['div.body'] } };

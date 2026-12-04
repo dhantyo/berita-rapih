@@ -60,6 +60,13 @@
       },
       "description": "Selectors for blocks that continue the article after the body but sit outside the body element, such as a photo slider that follows a one-line intro. Each is copied after the body when present."
     },
+    "heroCaption": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Selectors for the main photo's caption when the site prints it outside the body, next to the photo at the top. The first match's text is shown under the main photo."
+    },
     "bodyAll": {
       "type": "boolean",
       "default": false,

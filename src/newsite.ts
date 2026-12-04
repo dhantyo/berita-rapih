@@ -7,7 +7,7 @@ import { collapse } from './dom.ts';
 import { hostMatches } from './rules/match.ts';
 import { isFingerprint, type PersonalRule } from './personal.ts';
 import { selectorPart, stableSelector } from './render/pagepicker.ts';
-import type { ResolvedRule, RuleSet, RunResult } from './types.ts';
+import type { ResolvedRule, RuleSet, RunResult, SiteRule } from './types.ts';
 import { mainDomain } from './domain.ts';
 
 export { mainDomain };
@@ -23,6 +23,10 @@ export function genericRuleFor(host: string): ResolvedRule {
   };
 }
 
+/** The official rule for a host, whatever the page: a supported outlet's home page or section is no new site. */
+export const officialSite = (rules: RuleSet, host: string): SiteRule | undefined =>
+  rules.sites.find((s) => s.domains.some((d) => hostMatches(host.toLowerCase(), d)));
+
 /**
  * Whether the bookmark should offer to set this site up: only the bookmark/Shortcut build (forceOpen) asked to
  * open, the pipeline found no rule for the host (not-article), and no rule of the reader's own covers the host
@@ -31,7 +35,7 @@ export function genericRuleFor(host: string): ResolvedRule {
 export function needsNewSitePrompt(o: { forceOpen?: boolean; result: RunResult; url: URL; personal: readonly PersonalRule[]; rules: RuleSet }): boolean {
   if (!o.forceOpen || o.result.ok || o.result.reason !== 'not-article') return false;
   const host = o.url.hostname.toLowerCase();
-  if (o.rules.sites.some((s) => s.domains.some((d) => hostMatches(host, d)))) return false;
+  if (officialSite(o.rules, host)) return false;
   return !o.personal.some((p) => p.newSite?.domains.some((d) => hostMatches(host, d)));
 }
 

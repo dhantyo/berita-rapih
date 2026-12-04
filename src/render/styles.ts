@@ -213,7 +213,8 @@ h1 {
 .content figure { margin: 1.6em 0; }
 .content figure img { margin: 0 0 0.5em; }
 .content figure > p, .content figure > div { margin: 0; }
-.content figcaption { font: 0.72em/1.45 var(--sans); color: var(--muted); }
+.content figcaption, .hero figcaption { font: 0.72em/1.45 var(--sans); color: var(--muted); }
+.hero figcaption { margin-top: 0.7em; }
 .content ul, .content ol { margin: 0 0 1.1em; padding-left: 1.25em; }
 .content li + li { margin-top: 0.4em; }
 .content li::marker { color: var(--muted); }

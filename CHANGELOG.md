@@ -4,6 +4,12 @@ Versions follow [semver](https://semver.org): MAJOR.MINOR.PATCH. While the versi
 
 The first four releases were published as 0.1.0-beta.1 to beta.4 and renamed on 2026-11-13 to the scheme below; the app files inside those releases still report their original beta names.
 
+## [Unreleased]
+
+- Tribunnews: the main photo now has its caption under it, on phone and desktop. The site prints it outside the article text, so it used to be left out.
+- A story that opens with a copy of its own headline (some Tribunnews stories, in italics) no longer shows the headline twice.
+- Extension button on a supported site's home page or section page: it now says the site is supported and that the clean view opens on its articles, with a link to report the page if it really is an article. Before, it offered to set the site up as a new site.
+
 ## [0.10.2] - 2026-12-04
 
 - Kompas: the italic campaign line at the end of an article (donation drives and similar appeals) is gone.
