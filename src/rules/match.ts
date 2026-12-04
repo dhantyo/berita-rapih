@@ -52,6 +52,7 @@ export function resolveSite(site: SiteRule, path: string, rules: RuleSet): Resol
     ],
     pagination: variant?.pagination ?? site.pagination,
     logo: site.logo ?? [],
+    heroCaption: site.heroCaption,
     generic: false,
   };
 }

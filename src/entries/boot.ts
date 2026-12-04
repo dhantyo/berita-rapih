@@ -14,7 +14,7 @@ import type { Article, OfficialView, RuleSet } from '../types.ts';
 import type { ReportInput } from '../render/overlay.ts';
 import { adblockSelectors, findRule } from '../rules/match.ts';
 import { matchPersonalSite, personalForPage } from '../personal.ts';
-import { genericRuleFor, needsNewSitePrompt } from '../newsite.ts';
+import { genericRuleFor, needsNewSitePrompt, officialSite } from '../newsite.ts';
 import { showFailCard, showNewSitePrompt, type NewSitePrompt } from '../render/newsiteprompt.ts';
 import { strings } from '../render/i18n.ts';
 import { ensureFonts } from '../render/fonts.ts';
@@ -35,6 +35,8 @@ export interface BootResult {
   rendered: boolean;
   /** A rule (official or the reader's own) covers this page's site. */
   supported: boolean;
+  /** The outlet's name when an official rule covers this site, even if this page is no article (its home page). */
+  site?: string;
   /** The reader on this page, once there is one (the extension's popup opens it or its settings). */
   overlay: () => OverlayHandle | null;
   /** Read this page as a new site right away (the popup's "Coba Berita Rapih di halaman ini"). */
@@ -213,5 +215,7 @@ export async function boot(options: BootOptions = {}): Promise<BootResult> {
     } : undefined);
   }
   const supported = !!findRule(rules, url) || !!matchPersonalSite(personal, url, rules);
-  return { result, rendered: overlay !== null, supported, overlay: () => overlay, tryHere: () => void startNewSite() };
+  const site = officialSite(rules, url.hostname)?.name;
+  // A supported outlet's other pages (home page, sections) are never set up as a new site.
+  return { result, rendered: overlay !== null, supported, site, overlay: () => overlay, tryHere: () => void (site ? overlay?.show() : startNewSite()) };
 }

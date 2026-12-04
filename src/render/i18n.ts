@@ -133,6 +133,10 @@ const STRINGS = {
     popTry: 'Coba Berita Rapih di halaman ini',
     popSuggest: 'Sarankan situs ini',
     popNotArticle: 'Halaman ini sepertinya bukan artikel berita.',
+    popKnown: (site: string) =>
+      `Berita Rapih sudah mendukung ${site}, tetapi halaman ini tidak dikenali sebagai artikel. Coba buka salah satu beritanya, nanti tampilan bersih akan terbuka dengan sendirinya.`,
+    popReportPage: 'Ini sebenarnya artikel? Laporkan halaman ini',
+    popReportNote: 'Halaman ini artikel, tetapi tidak dikenali oleh Berita Rapih.',
     popRestricted: 'Berita Rapih tidak bisa berjalan di halaman ini.',
     offerOthers: 'Tawarkan Berita Rapih di situs berita lain',
     offerOthersHint: 'Di artikel dari situs yang belum didukung. Browser akan meminta izin untuk membaca semua situs.',
@@ -331,6 +335,10 @@ const STRINGS = {
     popTry: 'Try Berita Rapih on this page',
     popSuggest: 'Suggest this site',
     popNotArticle: "This page doesn't look like a news article.",
+    popKnown: (site: string) =>
+      `Berita Rapih supports ${site}, but this page isn't recognised as an article. Open one of its stories and the clean view opens by itself.`,
+    popReportPage: 'Is this an article? Report this page',
+    popReportNote: "This page is an article, but Berita Rapih doesn't recognise it.",
     popRestricted: "Berita Rapih can't run on this page.",
     offerOthers: 'Offer Berita Rapih on other news sites',
     offerOthersHint: "On articles from sites it doesn't support yet. Your browser will ask for permission to read all sites.",

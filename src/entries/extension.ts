@@ -50,7 +50,7 @@ if (w.__sapuBooted) {
       const overlay = b.overlay();
       if (msg.sapu === 'open') overlay?.show();
       if (msg.sapu === 'settings') overlay?.openSettings();
-      reply({ supported: b.supported, open: !!overlay });
+      reply({ supported: b.supported, site: b.site, open: !!overlay });
     });
     return true; // the reply comes asynchronously
   });

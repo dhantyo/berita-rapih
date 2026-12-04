@@ -1,5 +1,6 @@
 // The extension's toolbar popup (apps/extension/popup.html). What it shows depends on the page in the current tab:
 //   - a supported site: open the clean view, or open it with Pengaturan;
+//   - a supported site's page that isn't recognised as an article (its home page): says so, and offers a report;
 //   - another site whose page looks like an article: "Coba Berita Rapih di halaman ini" and "Sarankan situs ini";
 //   - anything else: says so.
 // Below that, always: the opt-in page check (ext-offer.ts), which lives here because only an extension page may ask
@@ -20,7 +21,7 @@ declare const __REPORT_URL__: string;
 declare const __GEIST__: string;
 
 type Tab = { id: number; url?: string; title?: string };
-type PageKind = { kind: 'supported'; open: boolean } | { kind: 'article' } | { kind: 'other' } | { kind: 'restricted' };
+type PageKind = { kind: 'supported'; open: boolean } | { kind: 'known'; site: string } | { kind: 'article' } | { kind: 'other' } | { kind: 'restricted' };
 
 const h = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, string> = {}, ...kids: Array<Node | string>) => {
   const el = document.createElement(tag);
@@ -51,8 +52,9 @@ const broom = () => {
 /** What the page in this tab is, asking the reader's content script first, then looking at the page itself. */
 async function inspect(tab: Tab): Promise<PageKind> {
   try {
-    const r = (await chrome.tabs.sendMessage(tab.id, { sapu: 'status' })) as { supported?: boolean; open?: boolean } | undefined;
+    const r = (await chrome.tabs.sendMessage(tab.id, { sapu: 'status' })) as { supported?: boolean; site?: string; open?: boolean } | undefined;
     if (r?.supported) return { kind: 'supported', open: !!r.open };
+    if (r?.site) return { kind: 'known', site: r.site };
   } catch {
     // No reader on this page: a site without a rule.
   }
@@ -117,6 +119,15 @@ async function main() {
     body = page.open
       ? say(t.popSupported, button(t.popOpen, 'primary', send('open')), button(t.popSettings, '', send('settings')))
       : say(t.popNotOpen);
+  } else if (page.kind === 'known') {
+    // Not "a new site": the outlet is supported, this page just isn't one of its articles (or one the rule misses).
+    const report = () => {
+      void chrome.tabs.create({
+        url: reportLink(__REPORT_URL__, { url: tab!.url ?? '', title: tab!.title ?? '', site: host, version: __SAPU_VERSION__, platform: 'extension', kind: 'report', note: t.popReportNote, detail: 'reason: not-article' }),
+      });
+      window.close();
+    };
+    body = say(t.popKnown(page.site), ...(__REPORT_URL__ ? [button(t.popReportPage, '', report)] : []));
   } else if (page.kind === 'article') {
     const suggest = () => {
       const template = __REPORT_URL__;

@@ -29,6 +29,8 @@ export interface SiteRule extends RuleOverrides {
   pagination: Pagination;
   variants?: Array<RuleOverrides & { when: string }>;
   logo?: string[];
+  /** The main photo's caption, when the site prints it outside the body (Tribun). First match wins. */
+  heroCaption?: string[];
   noCanary?: boolean;
   /** No stable body hook: the body comes from Readability on purpose, so the canary accepts that. */
   readabilityBody?: boolean;
@@ -77,6 +79,8 @@ export interface ResolvedRule {
   dropParagraphs: string[];
   pagination: Pagination;
   logo: string[];
+  /** The main photo's caption outside the body (SiteRule.heroCaption). */
+  heroCaption?: string[];
   /** True when only pagination is known (AutoAllPage import) and the body must come from Readability. */
   generic: boolean;
 }
@@ -86,6 +90,8 @@ export interface ArticleMeta {
   byline?: string;
   published?: string;
   image?: string;
+  /** The main photo's caption, when the site prints it outside the body (rule.heroCaption). */
+  imageCaption?: string;
   siteName?: string;
   /** Outlet's official logo (absolute URL), shown in the overlay's masthead. */
   logo?: string;
