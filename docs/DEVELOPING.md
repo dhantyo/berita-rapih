@@ -64,7 +64,7 @@ Android APK: `cd apps/android && ./gradlew assembleDebug`.
 3. CI builds and signs everything and publishes a GitHub Release with the APK, the extension zip and the Shortcut script. Versions with a `-` suffix are marked pre-release.
 4. CI also publishes the **release channel** to GitHub Pages: `update.json` (latest version and per-platform update links) and `rules.json` (site rules). Installed copies read both once a day: a newer version shows an "update available" bar in the reader; newer rules apply silently, so most site fixes need no app update. It also carries the Apple core (`berita-rapih.js`), which the Shortcut and the Safari bookmark download on every run, and the install page (`site/`).
 
-One-time setup: Settings → Pages → Source: **GitHub Actions** (needs a public repository on the free plan). Pages URLs don't follow repository renames. The project was renamed from `sapu-berita` on 2026-11-27; copies installed before that still read the old address, which the mirror repo `dhantyo/sapu-berita` keeps serving (docs/MAINTAINING.md).
+One-time setup: Settings → Pages → Source: **GitHub Actions** (needs a public repository on the free plan). Pages URLs don't follow repository renames. The project was renamed from `sapu-berita` on 2026-11-27; copies installed before that still read the old address, where the repo `dhantyo/sapu-berita` serves a frozen copy of 0.10.2 (docs/MAINTAINING.md).
 
 ### Where feedback goes
 

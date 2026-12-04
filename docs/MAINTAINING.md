@@ -29,7 +29,7 @@ There are two runs. Both are Claude Code scheduled tasks that run in the cloud (
   - `node tools/live-edit.ts editor`: live check of the article editor.
   - `npm run check`: typecheck and all tests.
   - Run `npm run build` before inspect or live-edit.
-- **Old address mirror:** the project was called Sapu Berita until 2026-11-27. Copies installed before that read `update.json`, `rules.json` and the Apple core from https://dhantyo.github.io/sapu-berita/. The public repo `dhantyo/sapu-berita` only mirrors the release channel there (every hour, from `files.txt`, with `berita-rapih.js` also served as `sapu-berita.js`). Don't delete it or rename anything back to that name. If the mirror's workflow stops (GitHub pauses scheduled workflows after 60 days without commits; it commits once a month to prevent that), run it by hand from its Actions tab.
+- **Old address mirror:** the project was called Sapu Berita until 2026-11-27. Copies installed before that read `update.json`, `rules.json` and the Apple core from https://dhantyo.github.io/sapu-berita/. The public repo `dhantyo/sapu-berita` mirrored the release channel there until 2026-12-04, when the user switched its hourly workflow off: Sapu Berita was never announced, so hardly anyone has an old copy. The old address keeps serving 0.10.2 as it was. Don't delete the repo, rename anything back to that name, or switch the workflow on again unless the user asks.
 - **Saved news pages:** these are copyrighted. They live only in the private repo `dhantyo/sapu-berita-fixtures`; use `npm run fixtures:pull` and `npm run fixtures:push`. Never add them to this public repo.
 - **The APK signing key:** it is in GitHub secrets and outside the repo. Never read it, print it or commit it.
 
