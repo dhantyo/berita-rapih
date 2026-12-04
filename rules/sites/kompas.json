@@ -14,7 +14,8 @@
     ".aTerkait",
     ".kompasidRec",
     ".kgmModal-block",
-    ".photo__icon"
+    ".photo__icon",
+    "[id=\"EndOfArticle\"] ~ i"
   ],
   "dropParagraphs": [
     "^gabung membership kompas\\.com\\+",
@@ -31,6 +32,6 @@
   "samples": [
     "https://nasional.kompas.com/read/2026/11/10/08461411/isi-pertemuan-prabowo-dengan-10-eks-kapolri-bahas-penyadapan-hingga"
   ],
-  "verified": "2026-11-10",
-  "notes": "page=all verified: 3,402 → 6,800 chars on the sample. 'Baca juga:' is an inline <p><strong> and is caught by common.json dropParagraphs."
+  "verified": "2026-12-04",
+  "notes": "page=all verified: 3,402 → 6,800 chars on the sample. 'Baca juga:' is an inline <p><strong> and is caught by common.json dropParagraphs. After the EndOfArticle marker div Kompas injects a rotating italic campaign line (support thanks, donation drives, environmental appeals) as an <i> sibling, on phone and desktop alike; the [id=EndOfArticle] ~ i selector removes it (an attribute selector, so the iOS Shortcut gains no hash sign)."
 }

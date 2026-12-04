@@ -4,6 +4,11 @@ Versions follow [semver](https://semver.org): MAJOR.MINOR.PATCH. While the versi
 
 The first four releases were published as 0.1.0-beta.1 to beta.4 and renamed on 2026-11-13 to the scheme below; the app files inside those releases still report their original beta names.
 
+## [Unreleased]
+
+- Kompas: the italic campaign line at the end of an article (donation drives and similar appeals) is gone.
+- Tribunnews: the "Laporan Wartawan Tribunnews.com, …" line at the top of some stories is gone; the reporter's name is already in the byline.
+
 ## [0.10.1] - 2026-12-01
 
 - Berita Rapih is now on **Firefox Add-ons**, for Firefox on computers and on Android.

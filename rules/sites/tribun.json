@@ -11,6 +11,7 @@
     ".ads-placeholder-inside",
     "figure[data-embed=\"youtube\"]"
   ],
+  "dropParagraphs": ["^laporan (wartawan|reporter) [^,]{3,40}, [^.]{3,60}$"],
   "pagination": {
     "method": "param",
     "fullpage": "page=all",
@@ -20,6 +21,6 @@
   "samples": [
     "https://www.tribunnews.com/nasional/7909546/pernyataan-lengkap-gibran-usai-sampaikan-niat-mundur-sebagai-wapres-singgung-wejangan-prabowo"
   ],
-  "verified": "2026-11-10",
-  "notes": "Desktop body is .side-article.txt-article, mobile is .txt-article.multi-fontsize; .txt-article covers both. page=all verified: 3 pages, 3,619 → 8,652 chars. articleUrl regex from AutoAllPage (supports the 2026 /section/ID/slug format). The advertised /rss/<section> links 404; /rss works (summaries). YouTube videos inside the article text are the house 'Tribunnews Update' promos for other stories (7 of 7 in 20 articles sampled 2026-11-14, all on the Tribunnews channel), so they are removed; video.tribunnews.com stories keep their own video, which is added after cleaning from the page data."
+  "verified": "2026-12-04",
+  "notes": "Desktop body is .side-article.txt-article, mobile is .txt-article.multi-fontsize; .txt-article covers both. page=all verified: 3 pages, 3,619 → 8,652 chars. articleUrl regex from AutoAllPage (supports the 2026 /section/ID/slug format). The advertised /rss/<section> links 404; /rss works (summaries). YouTube videos inside the article text are the house 'Tribunnews Update' promos for other stories (7 of 7 in 20 articles sampled 2026-11-14, all on the Tribunnews channel), so they are removed; video.tribunnews.com stories keep their own video, which is added after cleaning from the page data. Some stories open with a 'Laporan Wartawan Tribunnews.com, <name>' line that repeats the byline; dropParagraphs removes it (2 of 13 sampled 2026-12-04)."
 }
