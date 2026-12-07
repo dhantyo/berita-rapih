@@ -19,7 +19,11 @@ The panel is ordered by how often each part is used, and every section has a tit
 
 **Header:** Pengaturan · **Masukan** · close. Masukan is the only way into feedback. It opens in the panel's place, and its back arrow returns to settings.
 
-**1. Tampilan**
+**1. Situs ini · kompas.com**: the hostname without `www.` or `m.`.
+- **Atur isi artikel** is a card at the very top of the panel: a pencil icon, the title, one inviting line ("Ada bagian yang hilang, atau masih ada gangguan yang tersisa? …") and an **Atur sekarang** pill. The whole card opens the editor.
+- **Kembalikan** resets your own edits for this site, with the line "Perubahan buatanmu sedang dipakai di situs ini". It only shows when you have edits here; the first tap asks, the second resets.
+
+**2. Tampilan**
 
 | Control | Options | Default |
 |---|---|---|
@@ -27,16 +31,12 @@ The panel is ordered by how often each part is used, and every section has a tit
 | Jenis huruf | Sans · Serif · Jelas, each label in its own font | Sans |
 | Tema | Otomatis · Terang · Sepia · Gelap, each with a colour swatch. Changing it crossfades in browsers with View Transitions. | Otomatis |
 
-**2. Di dalam artikel**: switches in the order the parts appear in an article. All are on by default and shown in every build.
+**3. Di dalam artikel**: switches in the order the parts appear in an article. All are on by default and shown in every build.
 - Foto utama
 - Kotak ringkasan
 - Tampilkan link
 - Putar media di dalam artikel
 - Catatan di akhir artikel
-
-**3. Situs ini · kompas.com**: the hostname without `www.` or `m.`.
-- **Atur isi artikel** opens the editor.
-- **Kembalikan** resets your own edits for this site, with the line "Perubahan buatanmu sedang dipakai di situs ini". It only shows when you have edits here; the first tap asks, the second resets.
 
 **4. Umum**
 

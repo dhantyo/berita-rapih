@@ -16,6 +16,7 @@ import { createBackStack, type BackLayer } from './backstack.ts';
 import { nextBarOffset, settledBarOffset } from './barscroll.ts';
 import { applyPersonalContent, editPersonal, personalFor, personalMeta, resetPersonal, type PersonalRule } from '../personal.ts';
 import { startEditor, type Editor } from './editor.ts';
+import { placesAt, restore, settle } from './scrollsync.ts';
 
 declare const __SAPU_VERSION__: string | undefined;
 const VERSION = typeof __SAPU_VERSION__ === 'string' ? __SAPU_VERSION__ : 'dev';
@@ -392,6 +393,36 @@ export function renderOverlay(doc: Document, initial: Article, opts: OverlayOpti
       h(doc, 'div', { class: 'sec' }, h(doc, 'h3', { class: 'sec-title' }, title), ...children);
     const rows = (...keys: Switch[]) => h(doc, 'div', { class: 'rows' }, ...keys.map((k) => toggle(k)));
 
+    // ── Situs ini, first: the editor, and the reader's own version of this site. Fixing what the reader
+    // sees right now is the most useful thing here, so it opens the panel as an inviting card.
+    const host = doc.location?.hostname?.replace(/^(www|m)\./, '') ?? '';
+    const edit = h(doc, 'button', { type: 'button', class: 'site-card' },
+      h(doc, 'span', { class: 'site-card-icon' }, pencil()),
+      h(doc, 'span', { class: 'site-card-text' },
+        h(doc, 'span', { class: 'site-card-title' }, t.edTitle),
+        h(doc, 'span', { class: 'hint' }, t.editArticleHint),
+        h(doc, 'span', { class: 'site-card-go' }, t.editArticleGo, chevronIcon())));
+    edit.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openEditor();
+    });
+    const site: Node[] = [edit];
+    if (personalFor(settings.personal, siteKey())) {
+      const reset = h(doc, 'button', { type: 'button', class: 'btn' }, t.edReset);
+      let sure = false;
+      reset.addEventListener('click', () => {
+        if (!sure) {
+          sure = true; // asked once: the next tap resets
+          reset.textContent = t.edResetYes;
+          reset.setAttribute('aria-label', t.edResetAsk);
+          return;
+        }
+        void resetRule();
+      });
+      site.push(h(doc, 'div', { class: 'personal-row' }, h(doc, 'span', { class: 'text' }, t.personalOn), reset));
+    }
+    panel.append(section(h(doc, 'span', {}, t.secSite, host ? h(doc, 'span', { class: 'sec-host' }, host) : ''), ...site));
+
     // ── Tampilan ──
     // Text size: a notched slider as wide as the pickers below it, with A− and A+ as one-step buttons.
     // Dragging resizes the article live; the setting is saved (and the panel redrawn) when the thumb is let go.
@@ -475,31 +506,6 @@ export function renderOverlay(doc: Document, initial: Article, opts: OverlayOpti
 
     // ── Di dalam artikel: in the order the parts appear on the page ──
     panel.append(section(t.inArticle, rows('hero', 'summaries', 'links', 'embeds', 'sweepLine')));
-
-    // ── Situs ini: the editor, and the reader's own version of this site ──
-    const host = doc.location?.hostname?.replace(/^(www|m)\./, '') ?? '';
-    const edit = h(doc, 'button', { type: 'button', class: 'nav-row' },
-      h(doc, 'span', { class: 'text' }, t.edTitle, h(doc, 'span', { class: 'hint' }, t.editArticleHint)), chevronIcon());
-    edit.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openEditor();
-    });
-    const site: Node[] = [edit];
-    if (personalFor(settings.personal, siteKey())) {
-      const reset = h(doc, 'button', { type: 'button', class: 'btn' }, t.edReset);
-      let sure = false;
-      reset.addEventListener('click', () => {
-        if (!sure) {
-          sure = true; // asked once: the next tap resets
-          reset.textContent = t.edResetYes;
-          reset.setAttribute('aria-label', t.edResetAsk);
-          return;
-        }
-        void resetRule();
-      });
-      site.push(h(doc, 'div', { class: 'personal-row' }, h(doc, 'span', { class: 'text' }, t.personalOn), reset));
-    }
-    panel.append(section(h(doc, 'span', {}, t.secSite, host ? h(doc, 'span', { class: 'sec-host' }, host) : ''), ...site));
 
     // ── Umum: how Sapu behaves (the bookmark has no "open automatically": running it is the request to open) ──
     const general: Switch[] = [];
@@ -863,7 +869,19 @@ export function renderOverlay(doc: Document, initial: Article, opts: OverlayOpti
   const prevOverflow = doc.documentElement.style.overflow;
   const popover = host as HTMLElement & { showPopover?: () => void; hidePopover?: () => void };
   let unquiet: (() => void) | undefined;
+  // Which side the reader is on, so switching keeps their place (render/scrollsync.ts). Undefined before
+  // the first show or hide: the first one opens where the page opens.
+  let reading: boolean | undefined;
+  const content = () => root.querySelector('.content');
+  // The top of the clean view's visible text: below the bar while it shows.
+  const readingTop = () => {
+    const bar = root.querySelector('.bar') as HTMLElement | null;
+    const top = root.getBoundingClientRect().top;
+    return bar && !bar.hasAttribute('data-hidden') ? Math.max(top, bar.getBoundingClientRect().bottom) : top;
+  };
   const show = () => {
+    const from = reading === false ? placesAt(doc.body, 0, true, host) : [];
+    reading = true;
     unquiet ??= quietPage(doc);
     root.style.display = '';
     reopen.style.display = 'none';
@@ -875,8 +893,13 @@ export function renderOverlay(doc: Document, initial: Article, opts: OverlayOpti
       doc.documentElement.append(host);
       popover.showPopover?.();
     }
+    const c = content();
+    if (from.length && c) restore(c, from, readingTop(), (dy) => (root.scrollTop += dy));
   };
   const hide = () => {
+    const c = content();
+    const from = reading && c ? placesAt(c, readingTop(), false) : [];
+    reading = false;
     closeFeedback(false);
     unquiet?.();
     unquiet = undefined;
@@ -891,6 +914,9 @@ export function renderOverlay(doc: Document, initial: Article, opts: OverlayOpti
       host.removeAttribute('popover');
       host.style.cssText = IDLE_HOST;
     }
+    const win = doc.defaultView;
+    const spot = from.length && win ? restore(doc.body, from, 0, (dy) => win.scrollBy(0, dy), host) : undefined;
+    if (spot && win) settle(win, spot, 0);
   };
   reopen.addEventListener('click', show);
 
@@ -1065,6 +1091,11 @@ function icon(size: number, paths: string[]): SVGSVGElement {
 const broom = (size: number) => icon(size, BROOM_PATHS);
 const cross = () => icon(18, ['M6 6l12 12', 'M18 6 6 18']);
 const chevronIcon = () => icon(18, ['M9 6l6 6-6 6']);
+/** Atur isi artikel: a pencil (Lucide "pencil", ISC licence). */
+const pencil = () => icon(20, [
+  'M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z',
+  'm15 5 4 4',
+]);
 /** Settings: a gear (Lucide "settings", ISC licence). */
 const gear = () => icon(19, [
   'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z',

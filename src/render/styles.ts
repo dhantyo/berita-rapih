@@ -370,7 +370,22 @@ svg { flex: none; }
 .switch[aria-checked="true"] { background: var(--control); border-color: var(--control); }
 .switch[aria-checked="true"]::after { transform: translateX(14px); background: var(--control-on); box-shadow: 0 1px 2px rgb(0 0 0 / 0.28); }
 
-/* A row that opens something (Atur isi artikel). */
+/* Atur isi artikel: the first thing in the panel, a hairline card that invites a tap. Outline only:
+   lidi ochre stays for what Berita Rapih is doing (DESIGN.md, the Lidi Rule). */
+.site-card { display: grid; grid-template-columns: 40px 1fr; gap: var(--sp-3); width: 100%; margin: var(--sp-1) 0 var(--sp-2); padding: var(--sp-4);
+  border: 1px solid var(--rule-strong); border-radius: var(--r-lg); background: transparent; color: var(--ink); text-align: left; cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease); }
+.site-card:active { background: var(--chip); }
+@media (hover: hover) and (pointer: fine) { .site-card:hover { border-color: var(--ink); } .site-card:hover .site-card-go svg { transform: translateX(2px); } }
+.site-card-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--chip); color: var(--ink); }
+.site-card-text { display: block; min-width: 0; }
+.site-card-title { display: block; font: 650 var(--fs-md)/1.3 var(--sans); }
+.site-card .hint { display: block; margin-top: 3px; font: var(--fs-sm)/1.4 var(--sans); color: var(--muted); text-wrap: pretty; }
+.site-card-go { display: inline-flex; align-items: center; gap: 2px; margin-top: var(--sp-3); padding: 7px 10px 7px 14px; border: 1px solid var(--rule-strong);
+  border-radius: var(--r-pill); font: 600 var(--fs-sm)/1 var(--sans); color: var(--ink); }
+.site-card-go svg { width: 16px; height: 16px; transition: transform var(--dur-1) var(--ease); }
+
+/* A row that opens something. */
 .nav-row { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); width: 100%; min-height: 52px; padding: var(--sp-2) 0; border: 0; background: transparent;
   color: var(--ink); text-align: left; cursor: pointer; border-radius: var(--r-md); transition: background-color var(--dur-1) var(--ease); }
 .nav-row { margin: 0 calc(-1 * var(--sp-2)); padding-left: var(--sp-2); padding-right: var(--sp-2); width: calc(100% + 2 * var(--sp-2)); }

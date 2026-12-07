@@ -333,11 +333,11 @@ The end-of-article receipt, after a hairline: the broom mark in lidi ochre with 
 ### Settings Panel
 Structure and behaviour: docs/SETTINGS.md.
 - **Container:** panel ground, 1px hairline border, 14px radius, panel-float shadow; 340px popover under the gear on wide screens (grows from its top-right corner, 150ms), bottom sheet at 600px and under (rises from the bottom edge on the drawer curve, 340ms in, 240ms out; drag down to close). The title row is sticky.
-- **Sections:** Tampilan, Di dalam artikel, Situs ini, Umum, Lainnya; each a 12px muted title, hairlines only between sections.
+- **Sections:** Situs ini, Tampilan, Di dalam artikel, Umum, Lainnya; each a 12px muted title, hairlines only between sections.
 - **Segmented control:** a chip-filled track, 3px inset, equal columns; one raised highlight (seg-on, 1px rule ring, soft shadow) slides to the chosen option (280ms ease-out). Options are muted, the chosen one ink 600. The Font control previews each face in itself; the Theme control prefixes each option with an 18px swatch of its ground.
 - **Text size:** a notched slider (4px track, ochre fill to the thumb, a 2px notch per step, 22px white thumb with a muted ring) between a small and a large "A". It moves freely while dragged and glides to the nearest notch.
 - **Switches:** 36x22px pill; off is a muted outline with a muted knob, on is a lidi-ochre track with a white knob that slides 14px (260ms ease-out). The whole row toggles.
-- **Nav row** (Atur isi artikel): label, one-line hint, a chevron that nudges right on hover.
+- **Site card** (Atur isi artikel), first in the panel so readers find it: a hairline card (rule-strong, 14px radius), a 40px chip-filled circle with a pencil, the title in 650, a muted two-line invitation, and an outlined "Atur sekarang" pill whose chevron nudges right on hover. The whole card is the button; the border turns ink on hover. No ochre: it is an action, not Sapu state.
 
 ### Feedback Panel
 Masukan opens in the settings panel's place with the same container (380px on wide screens). The header is a back arrow and the title; back from the first screen reopens Pengaturan. Report chips are secondary pills that fill with ink when chosen; Kirim is a full-width primary button.
