@@ -4,7 +4,7 @@ Versions follow [semver](https://semver.org): MAJOR.MINOR.PATCH. While the versi
 
 The first four releases were published as 0.1.0-beta.1 to beta.4 and renamed on 2026-11-13 to the scheme below; the app files inside those releases still report their original beta names.
 
-## [Unreleased]
+## [0.12.0] - 2026-12-07
 
 - Switching between the clean view and the original page (**Asli**, and **Rapih** to come back) keeps your place: the paragraph you were reading shows at the same height on the other side.
 - Settings: **Atur isi artikel** now comes first in the panel, as a card that invites you to fix anything missing or still in the way on this site.
