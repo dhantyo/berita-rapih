@@ -16,6 +16,7 @@ import { createBackStack, type BackLayer } from './backstack.ts';
 import { nextBarOffset, settledBarOffset } from './barscroll.ts';
 import { applyPersonalContent, editPersonal, personalFor, personalMeta, resetPersonal, type PersonalRule } from '../personal.ts';
 import { startEditor, type Editor } from './editor.ts';
+import { placesAt, restore, settle } from './scrollsync.ts';
 
 declare const __SAPU_VERSION__: string | undefined;
 const VERSION = typeof __SAPU_VERSION__ === 'string' ? __SAPU_VERSION__ : 'dev';
@@ -863,7 +864,19 @@ export function renderOverlay(doc: Document, initial: Article, opts: OverlayOpti
   const prevOverflow = doc.documentElement.style.overflow;
   const popover = host as HTMLElement & { showPopover?: () => void; hidePopover?: () => void };
   let unquiet: (() => void) | undefined;
+  // Which side the reader is on, so switching keeps their place (render/scrollsync.ts). Undefined before
+  // the first show or hide: the first one opens where the page opens.
+  let reading: boolean | undefined;
+  const content = () => root.querySelector('.content');
+  // The top of the clean view's visible text: below the bar while it shows.
+  const readingTop = () => {
+    const bar = root.querySelector('.bar') as HTMLElement | null;
+    const top = root.getBoundingClientRect().top;
+    return bar && !bar.hasAttribute('data-hidden') ? Math.max(top, bar.getBoundingClientRect().bottom) : top;
+  };
   const show = () => {
+    const from = reading === false ? placesAt(doc.body, 0, true, host) : [];
+    reading = true;
     unquiet ??= quietPage(doc);
     root.style.display = '';
     reopen.style.display = 'none';
@@ -875,8 +888,13 @@ export function renderOverlay(doc: Document, initial: Article, opts: OverlayOpti
       doc.documentElement.append(host);
       popover.showPopover?.();
     }
+    const c = content();
+    if (from.length && c) restore(c, from, readingTop(), (dy) => (root.scrollTop += dy));
   };
   const hide = () => {
+    const c = content();
+    const from = reading && c ? placesAt(c, readingTop(), false) : [];
+    reading = false;
     closeFeedback(false);
     unquiet?.();
     unquiet = undefined;
@@ -891,6 +909,9 @@ export function renderOverlay(doc: Document, initial: Article, opts: OverlayOpti
       host.removeAttribute('popover');
       host.style.cssText = IDLE_HOST;
     }
+    const win = doc.defaultView;
+    const spot = from.length && win ? restore(doc.body, from, 0, (dy) => win.scrollBy(0, dy), host) : undefined;
+    if (spot && win) settle(win, spot, 0);
   };
   reopen.addEventListener('click', show);
 
