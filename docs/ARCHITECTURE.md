@@ -40,15 +40,19 @@
  └────────────┘
 ```
 
-Each stage is a pure-ish function `(input, ctx) → output`, so it can be unit-tested against saved HTML fixtures in Node (linkedom/happy-dom).
+Each stage is a pure-ish function `(input, ctx) → output`, so it can be unit-tested against saved HTML fixtures in Node (happy-dom).
 
 ## Wrappers (`src/entries/`)
 
 | Entry | Output | How it runs |
 |---|---|---|
-| `extension.ts` | `apps/extension/content.js` | Desktop Chrome dev extension (load unpacked). Development and testing on Windows. |
-| `shortcut.ts` | `dist/shortcut.js` | Pasted into an iOS Shortcut's "Run JavaScript on Web Page" action. Must call `completion()`. Must be small and fast. |
+| `extension.ts` | `apps/extension/content.js` (+ `dist/extension-firefox/`) | Content script of the browser extension (Chrome Web Store, Edge Add-ons, Firefox Add-ons), on every supported domain. |
+| `popup.ts`, `background.ts`, `offer.ts` | `apps/extension/{popup,background,offer}.js` | The extension's toolbar popup, and the opt-in check that offers the reader on sites without a rule (`ext-offer.ts`). |
+| `shortcut.ts` | `dist/shortcut.js` | The Apple core, published on the release channel as `berita-rapih.js`. The Shortcut and the Safari bookmark hold only a tiny loader (`dist/apple-loader.js`, `dist/bookmarklet.txt`) that downloads and runs it. Must call `completion()` when run from a Shortcut. Must be small and fast. |
 | `webview.ts` | `dist/webview.js` | Injected by the Android link-router app into its WebView at page load. |
+| `preview.ts` | served by `tools/preview.ts` | Dev only: runs the pipeline on a saved fixture (`npm run preview`). |
+
+`boot.ts` is the start-up shared by the extension, Apple and Android entries: load rules, run the pipeline, draw the overlay.
 
 ### Platform constraints the core must respect
 - **iOS Shortcuts:** strict time limit. Scripts containing `#` reportedly fail on iOS 17+, and whitespace slows execution on iOS 18.4+ (forum reports, unverified). The build therefore minifies and also emits a base64-wrapped variant. Test both on a real device.
@@ -60,7 +64,7 @@ Each stage is a pure-ish function `(input, ctx) → output`, so it can be unit-t
 ```
 rules/sites/*.json ──┐
 generated/adblock ───┼─► tools/build-rules.ts ─► dist/rules.json ─► bundled into every entry
-generated/aap     ───┘                                        └─► published (GitHub Pages / jsDelivr)
+generated/aap     ───┘                                        └─► published on the release channel (GitHub Pages)
                                                                    fetched at runtime, cached, version-compared
 ```
 
@@ -72,7 +76,7 @@ generated/aap     ───┘                                        └─► 
 
 - **Fixtures:** `npm run capture <url>` saves a real article's HTML into `test/fixtures/`, and unit tests run the pipeline against it.
 - **Canary (`.github/workflows/canary.yml`):** daily, it takes the newest article per site (from their RSS feeds, which are fine for *finding* articles), runs the pipeline, and fails the job if the quality gate fails. GitHub emails you.
-- **Contributions:** a PR that edits a rule runs CI against the fixtures and live samples. If it's green, merge it.
+- **Contributions:** a PR that edits a rule runs CI: schema, matching and regression tests. The saved-page fixture tests need the private fixtures repo (`npm run fixtures:pull`), so CI skips them; run them locally before merging, and the canary checks the rule's live samples the next morning.
 
 ## Repo layout
 
@@ -91,11 +95,13 @@ src/
   paginate/           strategies
   clean/              selector removal, text patterns, sanitize
   render/             overlay (Shadow DOM) + styles
-  entries/            extension / shortcut / webview
+  entries/            one per wrapper (see Wrappers above)
 test/                 vitest; fixtures/ holds saved article HTML
 tools/                build, rule import, fixture capture, canary
 apps/
-  extension/          desktop dev extension (MV3 manifest)
-  ios-shortcut/       Shortcut build notes + install guide
-  android/            link-router app (planned: based on URLCheck)
+  extension/          browser extension (MV3), built for Chrome, Edge and Firefox
+  ios-shortcut/       Apple Shortcut and bookmark: how the loader works, making the Shortcut
+  android/            link-router app (plain Java, WebView; early beta, APK in GitHub Releases)
+site/                 install page and privacy page, published with the release channel
+fonts/                optional reader fonts (downloaded on demand) and their licences
 ```

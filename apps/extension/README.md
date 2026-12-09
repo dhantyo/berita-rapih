@@ -1,22 +1,24 @@
-# Browser extension (Chrome, Brave, Edge)
+# Browser extension (Chrome, Edge, Firefox, Brave, Opera, Vivaldi)
 
-On a computer, Berita Rapih runs on its own whenever you open an article from a supported site.
-
-> During the beta the extension isn't in the Chrome Web Store yet, so it's installed by hand (about a minute).
+On a computer, Berita Rapih runs on its own whenever you open an article from a supported site. On Android it works the same in Edge and Firefox.
 
 ## Install
 
-1. Download **berita-rapih-extension-….zip** from the [Releases](https://github.com/dhantyo/berita-rapih/releases/latest) page and unzip it (right-click → *Extract All*).
-2. Open `chrome://extensions` (Brave: `brave://extensions`, Edge: `edge://extensions`).
-3. Turn on **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and pick the unzipped folder.
-5. Open an article on Detik, Kompas or another supported site.
+From the store for your browser:
 
-Chrome may show a notice about developer-mode extensions when it starts. That's expected for extensions installed this way.
+- [Chrome Web Store](https://chromewebstore.google.com/detail/cnpcdeijcckcobfngmglmdfgfcdlnglc) (also Brave, Opera, Vivaldi)
+- [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/bhdciokajcobbbajokfomgjoonofcdbj)
+- [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/berita-rapih/)
 
-## Updates
+The store keeps it up to date. Site fixes arrive on their own within a day, without an update.
 
-When a new version is out, a box appears above the article: **"Berita Rapih … sudah tersedia"** (is available). Tap **Update**, download the new zip, replace the contents of the same folder, and click ↻ on the Berita Rapih card in the extensions page. Your settings are kept.
+### By hand (testing a release before the stores have it)
+
+1. Download **berita-rapih-extension-….zip** from the [Releases](https://github.com/dhantyo/berita-rapih/releases/latest) page and unzip it.
+2. Open `chrome://extensions` (Brave: `brave://extensions`, Edge: `edge://extensions`) and turn on **Developer mode**.
+3. Click **Load unpacked** and pick the unzipped folder.
+
+A copy installed this way doesn't update itself: when a new version is out, a box appears above the article (**"Berita Rapih … sudah tersedia"**). Download the new zip, replace the folder's contents and click ↻ on the extension card. Store installs never show that box.
 
 ## For developers
 

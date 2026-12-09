@@ -45,6 +45,7 @@ There are two runs. Both are Claude Code scheduled tasks that run in the cloud (
 2. **GitHub issues:** `gh issue list --state open`. Labels: `broken article`, `site request`, `enhancement`, `bug`.
 3. **Canary:** `gh run list --workflow canary.yml --limit 3`. For a failed run, `gh run view <id> --log-failed` names the sites.
    - A *blocked* warning means the site refused GitHub's datacenter IP (403, a bot check such as Tribun's firewall, or a dropped connection). It is not a failure. Check that site with `npm run inspect` only if readers report it.
+   - A *server error* warning means the site answered 5xx twice in a row (`fetchHtml` retries once). It is not a failure either: the site's server is struggling. Look only if the same site shows it several days running.
    - A *sample is gone* warning means a sample article now redirects to the site's home page (taken down). Replace it in `rules/sites/<id>.json` with a current article from the same section (a rule-only change, safe for the daily run).
 4. **[BACKLOG.md](BACKLOG.md):** work queued for the weekly run, plus items the user has pinned.
 

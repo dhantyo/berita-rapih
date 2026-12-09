@@ -20,14 +20,14 @@ Runs entirely on the reader's own device (no proxy server, nothing redistributed
 
 ## Operating Context
 
-- Delivered as: iOS Shortcut (Share → Berita Rapih), Android link-router app (planned), desktop browser extension (dev; tested in Brave).
+- Delivered as: a browser extension in the Chrome Web Store, Edge Add-ons and Firefox Add-ons (computers, and Edge or Firefox on Android); a Safari bookmark for iPhone, iPad and Mac (the Apple Shortcut is built but waits on its iCloud link); a bookmark for Chrome on Android; and an Android link-router app (APK from GitHub Releases, early beta, not advertised on the install page).
 - The overlay sits on top of the original page in a Shadow DOM; the original stays underneath and is one tap away ("Tampilkan asli").
 - Readers arrive mid-scroll from chat apps; sessions are short, one article at a time.
 
 ## Capabilities and Constraints
 
-- Hand-verified rules for Detik, CNN Indonesia, Kompas, Tribunnews (incl. regional subdomains), Liputan6; ~20 more outlets via imported page-merging rules and generic extraction.
-- Rendering constraints: everything inside one Shadow DOM, CSS as a string, no framework; bundle ~175 kB including the bundled Geist font, kept small for the iOS Shortcut time limit. Fonts are registered from bytes (immune to news sites' CSP); optional faces download only when the reader picks them.
+- Hand-written rules for 30 outlets in `rules/sites/` (Detik, Kompas, Tribunnews incl. regional subdomains, CNN Indonesia, Liputan6 and more; see the README); imported page-merging and ad rules on top, and generic extraction (Readability) where no rule fits.
+- Rendering constraints: everything inside one Shadow DOM, CSS as a string, no framework. The Apple core (`dist/shortcut.js`, carrying the Geist font and the site rules) is about 390 kB minified, 145 kB gzipped, and Safari downloads it on every bookmark or Shortcut run, so keep it small; `npm run build` prints its size. Fonts are registered from bytes (immune to news sites' CSP); optional faces download only when the reader picks them.
 - Brave Shields hides every `<strong>` on some news domains even inside Shadow DOM; the overlay renders bold as `<b>`.
 - iOS Shortcut builds should avoid `#` characters where possible (hex colors → `rgb()`).
 - UI language: Indonesian and English, switchable; Indonesian by default.
@@ -41,8 +41,8 @@ Runs entirely on the reader's own device (no proxy server, nothing redistributed
 
 ## Evidence on Hand
 
-- Real article fixtures for all five outlets in `test/fixtures/` (desktop and mobile layouts).
-- No users, testimonials or metrics yet; do not fabricate any.
+- Saved real articles from 16 outlets, desktop and mobile layouts: expectations in `test/fixtures/`, the copyrighted pages themselves in the private `sapu-berita-fixtures` repo.
+- Reader feedback arrives through a private Google Form (docs/MAINTAINING.md). No metrics or testimonials to quote; do not fabricate any.
 
 ## Product Principles
 

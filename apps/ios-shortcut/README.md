@@ -18,7 +18,7 @@ Shortcut / bookmark ─► loader ─► fetch https://<owner>.github.io/<repo>/
 So a new release reaches Apple users the moment the release job publishes the channel. Nobody re-adds the Shortcut; the Shortcut and the bookmark never change. The core skips the "update available" bar (`selfUpdating`), since it is always current.
 
 Trade-offs, accepted on purpose:
-- Each run needs the network to fetch ~130 KB (Safari caches it; GitHub Pages sends `max-age=600`). A news page needs the network anyway.
+- Each run needs the network to fetch the core, about 145 KB gzipped (Safari caches it; GitHub Pages sends `max-age=600`). A news page needs the network anyway.
 - Whoever controls the GitHub account and Pages controls the code that runs on readers' pages. Protect the account with 2FA.
 
 Checked 2026-11-11 with headless Chrome on a sample article from each of the 16 sites: the loader fetches and runs the core, and the overlay renders. Bisnis.com's strict CSP doesn't apply to its article pages; CNN Indonesia's service worker passes the request through. If a site ever blocks it, the Shortcut answers `{ rendered: false, reason: "load …" }`.
