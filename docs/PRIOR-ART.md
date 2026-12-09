@@ -13,7 +13,6 @@ Checked 2026-11-10. Rule of the project: reuse tested code unless it's clearly i
 | [AdBlockID](https://github.com/realodix/AdBlockID) | Ad, video and annoyance selectors | GPL-3.0 | Updated 2026-11-09. Has no "Baca Juga" rules. |
 | [ABPindo](https://github.com/ABPindo/indonesianadblockrules) | Ad selectors | GPL-3.0 | Updated 2026-11-08. |
 | [AutoAllPage](https://github.com/reforget-id/AutoAllPage) | Pagination rules for 51 Indonesian sites; our `pagination` schema copies its `method` / `fullpage` model | GPL-3.0 | Last commit 2026-05-08. |
-| [URLCheck](https://github.com/TrianguloY/URLCheck) | Planned base or reference for the Android link router | CC BY 4.0 | Modular link interceptor on F-Droid. |
 | Mercury/Postlight Parser custom extractors | Design reference for per-site rule shape | MIT | Upstream looks unmaintained; only the idea is reused. |
 
 ## Considered and rejected
@@ -22,7 +21,9 @@ Checked 2026-11-10. Rule of the project: reuse tested code unless it's clearly i
 |---|---|
 | Bacatari (Firefox extension) | Closest existing project, but stale (last update 2025-05), 1 user, Firefox-only. |
 | Show All News, Indonesia news page all | Subsets of AutoAllPage, or dead. |
+| [URLCheck](https://github.com/TrianguloY/URLCheck) (CC BY 4.0) | Looked at as a base for the Android link router. The router needs far less than a general link interceptor, so `apps/android` is its own small plain-Java app with no URLCheck code. |
 | Defuddle | Promising (MIT, has site extractors), but describes itself as "very much a work in progress" and has no published accuracy benchmark. Revisit as an alternative fallback; it's a one-line swap in `src/extract/fallback.ts`. |
+| Retry libraries for the canary's fetch (checked 2026-12-09) | It needs one retry on a 5xx. `undici`'s `RetryAgent` is the tested choice, but it is a second HTTP client: Node 22's built-in fetch bundles undici 6, the npm package is 8, and mixing them is unsupported. `p-retry` only re-runs a function, so the 5xx check stays ours anyway, and `fetch-retry` is unmaintained since 2024. A few lines in `tools/lib/dom.ts` instead. |
 | JSON-LD `articleBody` | None of the 5 outlets include it. Still used for metadata. |
 | RSS full text | Summaries only on every outlet checked. Used only by the canary to discover fresh articles. |
 

@@ -4,7 +4,7 @@ A site rule is one JSON file in `rules/sites/`. It tells the core where the arti
 
 ## Fixing a broken site (the common case)
 
-1. Open a recent article on the site in desktop Chrome, with the dev extension loaded.
+1. Open a recent article on the site in desktop Chrome, with your local build loaded (`npm run build`, then **Load unpacked** `apps/extension/`), or run `npm run inspect -- <url>`.
 2. If the overlay doesn't appear, or looks wrong, open DevTools and find the element that wraps the article paragraphs.
 3. Put its selector first in `body`. Prefer stable hooks:
    - semantic tags and ids (`#article-content-body`, `article`)

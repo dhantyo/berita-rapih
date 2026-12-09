@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { isChallenge } from '../tools/lib/dom.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fetchHtml, isChallenge } from '../tools/lib/dom.ts';
 
 const res = (status: number, headers: Record<string, string> = {}) => ({ status, headers: new Headers(headers) });
 
@@ -11,5 +11,32 @@ describe('a bot check instead of the page', () => {
   });
   it('a real page is not one', () => {
     expect(isChallenge(res(200, { 'content-type': 'text/html' }), '<html><body><p>Berita</p></body></html>')).toBe(false);
+  });
+});
+
+describe('a server error', () => {
+  const page = '<html><body><p>Berita</p></body></html>';
+  const answers = (...statuses: number[]) => {
+    const fetch = vi.fn();
+    for (const status of statuses) fetch.mockResolvedValueOnce(new Response(status < 300 ? page : 'oops', { status }));
+    vi.stubGlobal('fetch', fetch);
+    return fetch;
+  };
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('is asked once more, and a good second answer counts', async () => {
+    const fetch = answers(502, 200);
+    await expect(fetchHtml('https://example.com/a', 0)).resolves.toMatchObject({ html: page });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+  it('that persists is reported, after one retry only', async () => {
+    const fetch = answers(500, 500);
+    await expect(fetchHtml('https://example.com/a', 0)).rejects.toThrow(/^HTTP 500 for /);
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+  it('a refusal is not retried', async () => {
+    const fetch = answers(403);
+    await expect(fetchHtml('https://example.com/a', 0)).rejects.toThrow(/^HTTP 403 for /);
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 });

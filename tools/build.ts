@@ -1,5 +1,5 @@
 // Build every wrapper from the one core.
-//   apps/extension/content.js  desktop dev extension (readable, sourcemap)
+//   apps/extension/content.js  browser extension (readable, sourcemap); dist/extension-firefox/ for Firefox
 //   dist/webview.js            Android WebView injection
 //   dist/shortcut.js           iOS Shortcut (minified)
 //   dist/shortcut.b64.js       same, base64-wrapped: no '#' and no whitespace (iOS 17+/18.4 quirks)
@@ -90,7 +90,7 @@ if (loader.includes('#')) throw new Error('Apple loader must not contain #');
 writeFileSync(join(ROOT, 'dist/apple-loader.js'), loader);
 writeFileSync(join(ROOT, 'dist/bookmarklet.txt'), 'javascript:' + encodeURIComponent(loader));
 
-// Desktop dev extension: run on every hand-verified domain (generated, so new rules need no manifest edit).
+// Browser extension: run on every hand-verified domain (generated, so new rules need no manifest edit).
 const manifestPath = join(ROOT, 'apps/extension/manifest.json');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const domains = [...new Set(rules.sites.flatMap((s) => s.domains))].sort();

@@ -34,9 +34,21 @@ export function isChallenge(res: Pick<Response, 'status' | 'headers'>, body: str
   return res.status === 202 || !body.trim();
 }
 
-export async function fetchHtml(url: string): Promise<{ html: string; finalUrl: string }> {
+/**
+ * A 5xx is asked once more after `retryDelay` ms: news sites answer the odd request with 500 or 502 and the next one
+ * fine (Kumparan 2026-11-23 and 2026-12-09, KompasTV 2026-12-06), and one of those shouldn't turn the canary red.
+ * One retry by hand rather than a library: see docs/PRIOR-ART.md.
+ */
+export async function fetchHtml(url: string, retryDelay = 5_000): Promise<{ html: string; finalUrl: string }> {
   // A site that stalls the connection must not hang the canary.
-  const res = await fetch(url, { headers: { 'user-agent': USER_AGENT, 'accept-language': 'id-ID,id;q=0.9' }, signal: AbortSignal.timeout(30_000) });
+  const get = () =>
+    fetch(url, { headers: { 'user-agent': USER_AGENT, 'accept-language': 'id-ID,id;q=0.9' }, signal: AbortSignal.timeout(30_000) });
+  let res = await get();
+  if (res.status >= 500) {
+    await res.body?.cancel();
+    await new Promise((r) => setTimeout(r, retryDelay));
+    res = await get();
+  }
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   const html = await res.text();
   if (isChallenge(res, html)) throw new Error(`HTTP ${res.status} challenge for ${url}`);

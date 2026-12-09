@@ -9,9 +9,12 @@ const rules = assembleRuleSet();
 let failures = 0;
 let blocked = 0;
 let gone = 0;
+let serverErrors = 0;
 // 401/403/429, a bot check instead of the page (lib/dom.ts isChallenge), or a dropped connection means the site refused
 // the CI runner's datacenter IP, not that the rule broke.
 const BLOCKED = /^(Error: HTTP (401|403|429) |Error: HTTP \d+ challenge |TypeError: fetch failed|TimeoutError)/;
+// A 5xx that persisted through fetchHtml's retry: the site's server is failing, which no rule change can fix.
+const SERVER_ERROR = /^Error: HTTP 5\d\d /;
 
 async function newestFromFeed(feed: string): Promise<string | undefined> {
   try {
@@ -54,6 +57,11 @@ for (const site of rules.sites) {
         console.log(`::warning title=${site.id} blocked the canary::${String(err)}`);
         continue;
       }
+      if (SERVER_ERROR.test(String(err))) {
+        serverErrors++;
+        console.log(`::warning title=${site.id} server error::${String(err)} (twice); if it repeats on later days, check the site in a browser`);
+        continue;
+      }
       failures++;
       console.log(`❌ ${site.id}  ${url}\n   ${String(err)}`);
     }
@@ -61,5 +69,6 @@ for (const site of rules.sites) {
 }
 
 if (blocked) console.log(`${blocked} request(s) blocked by the site; check those in a browser.`);
+if (serverErrors) console.log(`${serverErrors} request(s) failed with a server error twice; not counted as a broken rule.`);
 if (gone) console.log(`${gone} sample(s) gone (redirect to the home page); replace them.`);
 process.exit(failures ? 1 : 0);
