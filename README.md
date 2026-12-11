@@ -81,7 +81,7 @@ Not sure? The [install page](https://dhantyo.github.io/berita-rapih/) picks the 
 
 **30 outlets**, including regional editions:
 
-> Detik · Kompas · Tribunnews · CNN Indonesia · CNBC Indonesia · Liputan6 · Merdeka · Suara · Okezone · Viva · iNews · JPNN · ANTARA · Republika · Bisnis.com · Tirto · Tribrata News · Kumparan · IDN Times · Sindonews · Jawa Pos · Pikiran Rakyat · Kontan · Katadata · Media Indonesia · Berita Satu · Medcom · Kompas TV · DW Indonesia · The Sun (UK)
+> Detik · Kompas · Tribunnews · CNN Indonesia · CNBC Indonesia · Liputan6 · Merdeka · Suara · Okezone · Viva · iNews · JPNN · ANTARA · Republika · Bisnis.com · Tirto · Tribrata News · Kumparan · IDN Times · Sindonews · Jawa Pos · Pikiran Rakyat · Kontan · Katadata · Media Indonesia · Berita Satu · Medcom · Kompas TV · DW Indonesia · The Sun (UK) · Newsweek · The Daily Beast
 
 **Not yet:** Tempo (paywalled; Berita Rapih doesn't bypass paywalls). Want another site? [Suggest it](../../issues/new/choose).
 

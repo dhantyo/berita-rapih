@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema.json",
+  "id": "newsweek",
+  "name": "Newsweek",
+  "domains": ["newsweek.com"],
+  "articleUrl": "^/[a-z0-9-]+-\\d{6,}/?$",
+  "body": ["article[class$=\"_articleBody\"]"],
+  "remove": ["[data-gtm-action=\"Read_More\"]", "[id^=\"piano-\"]"],
+  "pagination": { "method": "none" },
+  "samples": [
+    "https://www.newsweek.com/epstein-files-update-everything-trump-has-said-as-signature-deadline-looms-12817030",
+    "https://www.newsweek.com/congress-marijuana-policy-hemp-loophole-thc-ban-12817252"
+  ],
+  "verified": "2026-12-11",
+  "notes": "Drafted by a reader with the editor, rewritten. Next.js with CSS-module classes (a 6-character hash, an underscore, then the name, e.g. Oah6EG_articleBody): match the name part only ([class$=\"_articleBody\"]), never the hash. Removed: the related-stories box (data-gtm-action=Read_More) and the subscription slots (id piano-…). Story URLs end in a numeric id; section pages don't, so articleUrl needs it."
+}

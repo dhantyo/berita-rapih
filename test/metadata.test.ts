@@ -26,6 +26,15 @@ describe('metadata from real outlet quirks', () => {
     return m;
   };
 
+  it('drops the outlet name tacked onto the headline (Newsweek)', () => {
+    const pub = { publisher: { '@type': 'Organization', name: 'Newsweek' } };
+    expect(meta(ld({ headline: 'Epstein Files Update: What Trump Said - Newsweek', ...pub })).title).toBe('Epstein Files Update: What Trump Said');
+    expect(meta(ld({ headline: 'Harga BBM Turun | Newsweek', ...pub })).title).toBe('Harga BBM Turun');
+    // Only the outlet's own name, and never the whole title.
+    expect(meta(ld({ headline: 'Perang Dagang - Analisis', ...pub })).title).toBe('Perang Dagang - Analisis');
+    expect(meta(ld({ headline: 'Newsweek', ...pub })).title).toBe('Newsweek');
+  });
+
   it('keeps italics from a title but never shows the tags (Tirto)', () => {
     const m = meta(ld({ headline: 'Beban Pengganti Gibran dan Label Wapres &lt;i&gt;Giveaway&lt;/i&gt;' }));
     expect(m.title).toBe('Beban Pengganti Gibran dan Label Wapres Giveaway');

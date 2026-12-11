@@ -1,0 +1,12 @@
+{
+  "url": "https://www.newsweek.com/congress-marijuana-policy-hemp-loophole-thc-ban-12817252",
+  "capturedAt": "2026-12-11T20:21:15.042Z",
+  "pages": {},
+  "expect": {
+    "ok": true,
+    "source": "rule",
+    "pages": 1,
+    "chars": 3490,
+    "title": "Congress Got Weed Right by Accident"
+  }
+}

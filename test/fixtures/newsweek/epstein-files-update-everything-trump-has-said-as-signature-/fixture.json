@@ -1,0 +1,12 @@
+{
+  "url": "https://www.newsweek.com/epstein-files-update-everything-trump-has-said-as-signature-deadline-looms-12817030",
+  "capturedAt": "2026-12-11T20:21:14.980Z",
+  "pages": {},
+  "expect": {
+    "ok": true,
+    "source": "rule",
+    "pages": 1,
+    "chars": 10192,
+    "title": "Epstein Files Update: Everything Trump Has Said as Signature Deadline Looms"
+  }
+}

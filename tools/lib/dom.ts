@@ -24,14 +24,17 @@ export function documentFromHtml(html: string, url: string): Document {
   return win.document as unknown as Document;
 }
 
+/** Titles of bot-check pages served with a plain 200 and no telltale header: The Sun's device check (2026-12-05). */
+const CHALLENGE_TITLE = /<title>\s*Verifying Device\s*<\/title>/i;
+
 /**
  * A bot check instead of the page: AWS WAF (`x-amzn-waf-action: challenge`, Tribun since 2026-11-21, answered with
- * 202 and an empty body), Cloudflare (`cf-mitigated: challenge`), or any other 2xx with nothing in it. A browser
- * passes these by running the site's script; the tools don't try to.
+ * 202 and an empty body), Cloudflare (`cf-mitigated: challenge`), a page titled like one (CHALLENGE_TITLE), or any
+ * other 2xx with nothing in it. A browser passes these by running the site's script; the tools don't try to.
  */
 export function isChallenge(res: Pick<Response, 'status' | 'headers'>, body: string): boolean {
   if (res.headers.get('x-amzn-waf-action') || res.headers.get('cf-mitigated') === 'challenge') return true;
-  return res.status === 202 || !body.trim();
+  return res.status === 202 || !body.trim() || CHALLENGE_TITLE.test(body.slice(0, 4096));
 }
 
 /**

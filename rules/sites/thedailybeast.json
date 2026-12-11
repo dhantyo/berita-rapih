@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema.json",
+  "id": "thedailybeast",
+  "name": "The Daily Beast",
+  "domains": ["thedailybeast.com"],
+  "articleUrl": "^/[a-z0-9]+(?:-[a-z0-9]+){3,}/?$",
+  "body": ["article[id=\"article-content\"]"],
+  "remove": ["header", "[data-block-type=\"newsletter\"]", "[data-block-type=\"featured-video\"]", "[data-block-type=\"byline-footer\"]", "aside.body-ad", "aside.sidebar-ad", ".ad--outstream-shell"],
+  "pagination": { "method": "none" },
+  "samples": ["https://www.thedailybeast.com/cnn-data-guru-harry-enten-reveals-vances-massive-2028-crisis"],
+  "verified": "2026-12-11",
+  "notes": "Drafted by a reader with the editor, rewritten. Astro site; blocks carry data-block-type (text, image, newsletter, featured-video, byline-footer). The story starts with a few paragraphs directly in the article element (id article-content; written as [id=…] because the bundle must not gain a hash sign) and goes on inside div.tdb-gated-content (the part a paywall would hide), so the body is the whole article minus its header and the non-text blocks. Story URLs are a bare slug of four or more words; section pages are one or two words."
+}
