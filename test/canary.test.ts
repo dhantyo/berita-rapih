@@ -8,6 +8,9 @@ describe('a bot check instead of the page', () => {
     expect(isChallenge(res(202, { 'x-amzn-waf-action': 'challenge' }), '')).toBe(true); // Tribun's AWS WAF
     expect(isChallenge(res(200, { 'cf-mitigated': 'challenge' }), '<html>Just a moment…</html>')).toBe(true);
     expect(isChallenge(res(200), '   ')).toBe(true);
+    // The Sun since 2026-12-05: a JS device check answered with 200 and no telltale header.
+    const sun = '<!DOCTYPE html><html><head><title>Verifying Device</title></head><body><div class="text">Verifying your device, please wait</div></body></html>';
+    expect(isChallenge(res(200, { 'content-type': 'text/html' }), sun)).toBe(true);
   });
   it('a real page is not one', () => {
     expect(isChallenge(res(200, { 'content-type': 'text/html' }), '<html><body><p>Berita</p></body></html>')).toBe(false);

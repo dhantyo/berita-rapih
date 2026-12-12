@@ -1,0 +1,12 @@
+{
+  "url": "https://www.thedailybeast.com/cnn-data-guru-harry-enten-reveals-vances-massive-2028-crisis",
+  "capturedAt": "2026-12-11T20:20:41.934Z",
+  "pages": {},
+  "expect": {
+    "ok": true,
+    "source": "rule",
+    "pages": 1,
+    "chars": 2854,
+    "title": "CNN Data Guru Reveals Vance’s ‘Massive’ 2028 Crisis"
+  }
+}

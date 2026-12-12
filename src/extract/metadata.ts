@@ -100,7 +100,16 @@ function decodeText(m: ArticleMeta): ArticleMeta {
     m.titleMarkup = m.title.replace(/<(?!\/?(?:i|em)>)[^>]*>/gi, '').replace(/<(\/?)em>/gi, '<$1i>');
   }
   for (const k of TEXT_FIELDS) if (m[k]) m[k] = stripTags(m[k]!);
+  if (m.title && m.siteName) m.title = dropSiteSuffix(m.title, m.siteName);
   return m;
+}
+
+/** "Headline - Newsweek" → "Headline": the outlet's own name tacked onto the end of its headline. */
+function dropSiteSuffix(title: string, site: string): string {
+  const end = title.length - site.length;
+  if (end <= 3 || title.slice(end).toLowerCase() !== site.toLowerCase()) return title;
+  const head = title.slice(0, end);
+  return /\s[-|–—]\s$/.test(head) ? head.slice(0, -3).trim() : title;
 }
 
 function stripTags(s: string): string {
