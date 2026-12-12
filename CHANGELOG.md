@@ -4,7 +4,7 @@ Versions follow [semver](https://semver.org): MAJOR.MINOR.PATCH. While the versi
 
 The first four releases were published as 0.1.0-beta.1 to beta.4 and renamed on 2026-11-13 to the scheme below; the app files inside those releases still report their original beta names.
 
-## [Unreleased]
+## [0.13.0] - 2026-12-12
 
 - New site: **Newsweek** (newsweek.com), from a reader's draft. The related-stories box and subscription slots are removed.
 - New site: **The Daily Beast** (thedailybeast.com), from a reader's draft. Ads, the newsletter box and the video player in the middle of the story are removed; the whole story is kept, including the part after the first paragraphs.
