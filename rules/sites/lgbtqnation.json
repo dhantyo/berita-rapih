@@ -1,0 +1,16 @@
+{
+  "$schema": "../schema.json",
+  "id": "lgbtqnation",
+  "name": "LGBTQ Nation",
+  "domains": ["lgbtqnation.com"],
+  "articleUrl": "^/\\d{4}/\\d{2}/[a-z0-9-]+/?$",
+  "body": ["article div.entry-content"],
+  "remove": [".wp-block-related-links", ".newsletter-cta", ".adb-oplayer", ".adb-ln-inarticle"],
+  "dropParagraphs": ["^subscribe to the lgbtq nation newsletter\\b"],
+  "pagination": { "method": "none" },
+  "samples": [
+    "https://www.lgbtqnation.com/2026/11/gay-lawmaker-venton-jones-introduces-bill-to-repeal-texas-anti-law/"
+  ],
+  "verified": "2026-12-18",
+  "notes": "Drafted by a reader with the editor, rewritten. WordPress site: the story is div.entry-content inside the article element. Removed: the Related links box (.wp-block-related-links), the newsletter box in the middle (.newsletter-cta), the video player and ad slots (.adb-*), and the newsletter line that closes every story. Embedded posts (figure.wp-block-embed) stay."
+}

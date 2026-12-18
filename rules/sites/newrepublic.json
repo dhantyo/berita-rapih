@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema.json",
+  "id": "newrepublic",
+  "name": "The New Republic",
+  "domains": ["newrepublic.com"],
+  "articleUrl": "^/(?:post|article)/\\d+/[a-z0-9-]+/?$",
+  "body": ["div.article-body-wrap"],
+  "remove": ["div.ad-container", "div.ad-unit", "div.article-wrap", "iframe[src*=\"blink.net\"]"],
+  "logo": ["svg.verticalNav__wordmark.linkedNamePlateFull", "svg.verticalNav__monogram"],
+  "pagination": { "method": "none" },
+  "samples": [
+    "https://newrepublic.com/post/219248/pete-hegseth-bonkers-speech-turning-point-usa",
+    "https://newrepublic.com/article/219211/james-comey-trump-persecuted"
+  ],
+  "verified": "2026-12-18",
+  "notes": "Drafted by a reader with the editor, rewritten. Short news posts live under /post/<id>/<slug>, longer pieces under /article/<id>/<slug>; both use the same markup. Logo: the full nameplate on news posts; section pages (Politics…) swap it for a section wordmark, so the monogram is the fallback. The story is split into several div.article-text-wrap blocks with ad slots between them (div.ad-container on articles, div.ad-unit on posts), so the body is their common parent div.article-body-wrap minus the ads."
+}

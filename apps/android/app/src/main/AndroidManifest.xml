@@ -63,11 +63,14 @@
                 <data android:host="*.kontan.co.id" />
                 <data android:host="kumparan.com" />
                 <data android:host="*.kumparan.com" />
+                <data android:host="*.lgbtqnation.com" />
                 <data android:host="*.liputan6.com" />
                 <data android:host="*.medcom.id" />
                 <data android:host="mediaindonesia.com" />
                 <data android:host="*.mediaindonesia.com" />
                 <data android:host="*.merdeka.com" />
+                <data android:host="newrepublic.com" />
+                <data android:host="*.newrepublic.com" />
                 <data android:host="*.newsweek.com" />
                 <data android:host="*.okezone.com" />
                 <data android:host="*.pikiran-rakyat.com" />

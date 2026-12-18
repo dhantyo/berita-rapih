@@ -1,0 +1,12 @@
+{
+  "url": "https://newrepublic.com/post/219248/pete-hegseth-bonkers-speech-turning-point-usa",
+  "capturedAt": "2026-12-18T20:20:49.671Z",
+  "pages": {},
+  "expect": {
+    "ok": true,
+    "source": "rule",
+    "pages": 1,
+    "chars": 1509,
+    "title": "Hegseth Give Bonkers Speech on “Bibles, Babies, Borders, and Bullets”"
+  }
+}
