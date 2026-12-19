@@ -1,0 +1,18 @@
+{
+  "url": "https://nasional.kompas.com/read/2026/12/17/07242681/korupsi-motor-listrik-bgn-modus-manipulasi-berkas-yang-rugikan-negara-rp",
+  "capturedAt": "2026-12-19T03:01:11.457Z",
+  "pages": {
+    "https://nasional.kompas.com/read/2026/12/17/07242681/korupsi-motor-listrik-bgn-modus-manipulasi-berkas-yang-rugikan-negara-rp?page=all": "pages/p2.html"
+  },
+  "expect": {
+    "ok": true,
+    "source": "rule",
+    "pages": 3,
+    "chars": 6440,
+    "title": "Korupsi Motor Listrik BGN, Modus Manipulasi Berkas yang Rugikan Negara Rp 863,8 Miliar",
+    "absent": [
+      "Bebas Iklan, Penuh Insight",
+      "Gabung Kompas.com+"
+    ]
+  }
+}

@@ -4,6 +4,10 @@ Versions follow [semver](https://semver.org): MAJOR.MINOR.PATCH. While the versi
 
 The first four releases were published as 0.1.0-beta.1 to beta.4 and renamed on 2026-11-13 to the scheme below; the app files inside those releases still report their original beta names.
 
+## [Unreleased]
+
+- Kompas.com: the "Bebas Iklan, Penuh Insight / Gabung Kompas.com+" box that appeared between paragraphs is removed.
+
 ## [0.14.0] - 2026-12-19
 
 - New site: **The New Republic** (newrepublic.com), from a reader's draft. Ads between the parts of the story are removed; short news posts and longer articles both work.
