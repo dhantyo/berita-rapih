@@ -7,7 +7,7 @@ There are two runs. Both are Claude Code scheduled tasks that run in the cloud (
 | Run | When | What it does | Supervision |
 |---|---|---|---|
 | **Daily** | every day, 06:06 UTC | fixes broken sites and small bugs, then ships a patch | none, automatic |
-| **Weekly** | Friday 20:15 UTC, just after the user's weekly token budget resets | additions, features, anything bigger | the user reviews and approves the PR |
+| **Weekly** | Friday 20:15 UTC, just after the user's weekly token budget resets | additions, features, anything bigger | none: the run merges and releases its own PR once CI is green; the user reads the PR afterwards |
 
 ## Where things are
 
@@ -94,7 +94,7 @@ If you are not sure, it is not safe: queue it.
 
 **Urgent but not safe:** if a big outlet (Detik, Kompas, Tribun, CNN Indonesia, Liputan6) is broken for everyone and the fix doesn't meet the bar, don't wait for Friday. Put the fix on a branch, open a PR, and send the user a push notification.
 
-## Weekly run (supervised)
+## Weekly run (merges and releases itself)
 
 Goal: additions and bigger changes, ready for the user's approval. The budget has just reset. Spend it on the 1 to 3 most valuable items, not on everything.
 
@@ -111,8 +111,10 @@ Goal: additions and bigger changes, ready for the user's approval. The budget ha
 3. **Check:** `npm run check`, the live checks that touch the change, and changelog lines.
 4. **Open the PR:** push the branch and open it. Say what changes for readers, why (with backlog refs), and how it was checked. Show the screenshots in the session.
    - Switch the checkout back to `master` before you end; the daily run uses it.
-5. **End** with the PR link and one question: merge and release? Never merge without the user's yes in that session.
-   - On yes: merge, then `npm run release -- <next minor>` (a patch if nothing a reader sees was added). Watch CI, then remove the done items from BACKLOG.md.
+5. **Merge and release** yourself (the user's standing instruction since 2026-12-19): once CI is green on the PR's head and it has no merge conflict, merge it, then `npm run release -- <next minor>` (a patch if nothing a reader sees was added). Watch the release run and the `stores` job as in the daily run, then remove the done items from BACKLOG.md.
+   - Don't merge if CI is red or the change isn't finished; fix it or leave the PR open and say why in the report.
+   - If the release adds an extension permission, say so in the push notification: the user fills in its justification on the Chrome dashboard, or the upload stays a draft.
+   - End with the PR link, the released version and anything that needs the user.
 
 ## How we work
 
