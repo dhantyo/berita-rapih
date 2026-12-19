@@ -1,0 +1,12 @@
+{
+  "url": "https://www.lgbtqnation.com/2026/11/gay-lawmaker-venton-jones-introduces-bill-to-repeal-texas-anti-law/",
+  "capturedAt": "2026-12-18T20:20:50.445Z",
+  "pages": {},
+  "expect": {
+    "ok": true,
+    "source": "rule",
+    "pages": 1,
+    "chars": 5148,
+    "title": "Gay lawmaker Venton Jones introduces bill to repeal Texas' anti-sodomy law"
+  }
+}

@@ -26,7 +26,7 @@ Runs entirely on the reader's own device (no proxy server, nothing redistributed
 
 ## Capabilities and Constraints
 
-- Hand-written rules for 30 outlets in `rules/sites/` (Detik, Kompas, Tribunnews incl. regional subdomains, CNN Indonesia, Liputan6 and more; see the README); imported page-merging and ad rules on top, and generic extraction (Readability) where no rule fits.
+- Hand-written rules for 34 outlets in `rules/sites/` (Detik, Kompas, Tribunnews incl. regional subdomains, CNN Indonesia, Liputan6 and more; see the README); imported page-merging and ad rules on top, and generic extraction (Readability) where no rule fits.
 - Rendering constraints: everything inside one Shadow DOM, CSS as a string, no framework. The Apple core (`dist/shortcut.js`, carrying the Geist font and the site rules) is about 390 kB minified, 145 kB gzipped, and Safari downloads it on every bookmark or Shortcut run, so keep it small; `npm run build` prints its size. Fonts are registered from bytes (immune to news sites' CSP); optional faces download only when the reader picks them.
 - Brave Shields hides every `<strong>` on some news domains even inside Shadow DOM; the overlay renders bold as `<b>`.
 - iOS Shortcut builds should avoid `#` characters where possible (hex colors → `rgb()`).
