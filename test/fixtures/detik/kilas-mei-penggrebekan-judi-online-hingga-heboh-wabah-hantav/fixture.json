@@ -1,0 +1,12 @@
+{
+  "url": "https://news.detik.com/foto-news/d-8809196/kilas-mei-penggrebekan-judi-online-hingga-heboh-wabah-hantavirus",
+  "capturedAt": "2026-12-23T06:09:37.689Z",
+  "pages": {},
+  "expect": {
+    "ok": true,
+    "source": "rule",
+    "pages": 1,
+    "chars": 9440,
+    "title": "Kilas Mei: Penggrebekan Judi Online hingga Heboh Wabah Hantavirus"
+  }
+}
