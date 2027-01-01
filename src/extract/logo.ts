@@ -17,6 +17,9 @@ const NOT_MASTHEAD =
   /(?:^|[^a-z])(?:banner|smartbanner|bapps|smart|app-?promo|cta|footer|foot|ads?|advert|sponsor|partner|widget|wachannel|channel|popup|modal)(?:[^a-z]|$)/i;
 // Image names that are never the masthead logo: promos, backgrounds, banners, network strips.
 const NOT_LOGO_SRC = /mockup|smartbanner|sprite|favicon|appx?\d|app-?icon|placeholder|blank|pixel|1x1|(^|[/_-])bg[-_]|background|breaking|banner|network/i;
+// Anniversary badges printed beside the real logo (ANTARA's phone header: "LOGO-HUT-Antara-89.jpg", alt "Logo HUT 87",
+// while the real logo is a CSS background). Skipped by name or alt, so the publisher logo from the page data is used.
+const BADGE = /(?:^|[^a-z])hut(?:[^a-z]|$)|anniversary|dirgahayu|ulang[-_ ]?tahun/i;
 const HEADER = /header|masthead|navbar|topbar|brand|site-?logo/i;
 
 /**
@@ -50,6 +53,7 @@ function scoreCandidate(doc: Document, img: Element, live: boolean): number {
   if (isSvg && img.parentElement?.closest('svg')) return 0; // only outermost <svg>
   const src = isSvg ? '' : img.getAttribute('src') || img.getAttribute('data-src') || '';
   if (!isSvg && (!src || src.startsWith('data:') || NOT_LOGO_SRC.test(src))) return 0;
+  if (!isSvg && BADGE.test(`${src} ${img.getAttribute('alt') ?? ''}`)) return 0;
 
   let score = 0;
   const label = isSvg ? `${img.querySelector('title')?.textContent ?? ''} ${img.getAttribute('aria-label') ?? ''}` : '';
