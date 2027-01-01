@@ -1,0 +1,17 @@
+{
+  "$schema": "../schema.json",
+  "id": "nbcnews",
+  "name": "NBC News",
+  "domains": ["nbcnews.com"],
+  "articleUrl": "-rcna\\d+/?$",
+  "body": ["div.article-body__content"],
+  "bodyAll": true,
+  "remove": ["div.ad-container", "[class*=\"subscriberRecirc\"]"],
+  "pagination": { "method": "none" },
+  "samples": [
+    "https://www.nbcnews.com/weather/storms/new-year-starts-california-drenching-rains-blizzard-conditions-mountai-rcna617347",
+    "https://www.nbcnews.com/world/north-america/new-year-eve-day-iran-war-ukraine-russia-ai-political-upheaval-trump-rcna617207"
+  ],
+  "verified": "2027-01-01",
+  "notes": "Drafted by a reader with the editor, rewritten. Every story URL ends in -rcna<digits>. The story is split into several div.article-body__content blocks, one per section, with inline photos in sections of their own, so every match is joined (bodyAll); the share bar, timestamp and byline sit outside them. Inside: ad slots (div.ad-container) and a 'For Subscribers' recirculation box (styles_subscriberRecirc__<hash>, matched by its stable prefix)."
+}

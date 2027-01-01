@@ -47,6 +47,30 @@ describe('masthead logo detection', () => {
     expect(findLogo(masthead)?.src).toBe('https://example.com/logo.svg');
   });
 
+  it('skips an anniversary badge beside a CSS-background logo (m.antaranews.com)', () => {
+    const doc = documentFromHtml(
+      '<div id="header" class="header"><div class="header-logo"><div class="logo">' +
+        '<div class="float-left"><a href="/" title="ANTARA News"><i class="logo-antara"></i></a></div>' +
+        '<div class="float-left"><img src="https://m.antaranews.com/assets/img/LOGO-HUT-Antara-89.jpg" height="40px" alt="Logo HUT 87"></div>' +
+        '</div></div></div>',
+      'https://m.antaranews.com/berita/5889427/x',
+    );
+    expect(findLogo(doc)).toBeUndefined();
+    const desktop = documentFromHtml(
+      '<nav class="navbar"><div class="container"><figure class="mb-0 mx-auto">' +
+        '<a href="/" title="ANTARA News"><img src="https://static.antaranews.com/assets/img/ANTARA-id.svg" alt="ANTARA News"></a>' +
+        '<img class="ml-2" src="https://static.antaranews.com/assets/img/LOGO-HUT-Antara-89.jpg" alt="HUT ANTARA"></figure></div></nav>',
+      'https://www.antaranews.com/berita/5889427/x',
+    );
+    expect(findLogo(desktop)?.src).toMatch(/ANTARA-id\.svg/);
+    const renamed = documentFromHtml(
+      '<header><a href="/"><img src="/img/logo-dirgahayu.png" alt="Logo"></a></header>' +
+        '<header><a href="/"><img src="/img/shutter-logo.png" alt="Logo"></a></header>',
+      'https://example.com/a',
+    );
+    expect(findLogo(renamed)?.src).toBe('https://example.com/img/shutter-logo.png');
+  });
+
   it('still skips real ad and footer containers', () => {
     const doc = documentFromHtml(
       '<div class="ads-top"><img src="/sponsor-logo.png"></div><div class="footer__logo"><img src="/logo-white.svg"></div>',

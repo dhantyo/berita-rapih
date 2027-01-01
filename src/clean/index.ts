@@ -2,11 +2,12 @@ import type { ResolvedRule, RuleSet } from '../types.ts';
 import { normalizeSummaries } from './summary.ts';
 import { convertEmbeds } from './embeds.ts';
 import { joinDatelines } from './dateline.ts';
-import { joinCaptions, spaceCaptionCredits } from './captions.ts';
+import { dropRepeatedPhotos, joinCaptions, spaceCaptionCredits } from './captions.ts';
 import { splitBreaks } from './breaks.ts';
 
 const BLOCKS = 'p, div, li, h2, h3, h4, h5, table, blockquote, section, aside, span, strong';
-const LAZY_SRC_ATTRS = ['data-src', 'data-original', 'data-lazy-src', 'data-srcset'];
+// data-lazy: Slick carousels (Detik's desktop photo stories).
+const LAZY_SRC_ATTRS = ['data-src', 'data-original', 'data-lazy-src', 'data-lazy', 'data-srcset'];
 
 /** Plumbing, not distractions: removed silently and never counted in the sweep line. */
 const UNCOUNTED = new Set(['script', 'style', 'noscript', 'form', 'button']);
@@ -34,6 +35,7 @@ export function clean(container: HTMLElement, rule: ResolvedRule, rules: RuleSet
   joinCaptions(container);
   spaceCaptionCredits(container);
   fixMedia(container, baseUrl);
+  dropRepeatedPhotos(container);
   removeEmpty(container);
   return swept;
 }

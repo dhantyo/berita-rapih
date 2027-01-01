@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { joinCaptions } from '../src/clean/captions.ts';
+import { dropRepeatedPhotos, joinCaptions } from '../src/clean/captions.ts';
 import { galleryPhotos, largestSource } from '../src/render/gallery.ts';
 
 const container = (html: string) => {
@@ -24,8 +24,27 @@ describe('joinCaptions (Detik sets photo captions as <h3>)', () => {
     expect(joinCaptions(root)).toBe(1);
   });
 
+  it('accepts a closing "Foto: …" sentence and drops a repeated cover photo (Detik phone photo stories)', () => {
+    const item = (n: number, cap: string) =>
+      `<div class="detailFoto__item" id="detail-foto-${n}"><div class="detailFoto__img"><img src="https://img.example/${cap[0]}.jpg?w=700"></div>` +
+      `<h3 class="detailFoto__title m-0 text-center"><p>${cap}</p></h3></div>`;
+    const a = 'Polisi menyampaikan pengungkapan kasus di Jakbar, Sabtu (9/5/2026). Foto: Andhika Prasetia/detikFoto';
+    const b = 'Kapal pesiar MV Hondius bersandar.<br>Foto: REUTERS/Borja Suarez';
+    const c = 'Trump mendorong pembelian pesawat komersial.Foto: REUTERS/Kylie Cooper';
+    const root = container(`<div class="detailFoto__list">${item(1, a)}${item(2, a)}${item(3, b)}${item(4, c)}</div>`);
+    expect(joinCaptions(root)).toBe(4);
+    dropRepeatedPhotos(root);
+    expect(root.querySelector('h3')).toBeNull();
+    expect([...root.querySelectorAll('figcaption')].map((c) => c.textContent)).toEqual([
+      a,
+      'Kapal pesiar MV Hondius bersandar. Foto: REUTERS/Borja Suarez',
+      'Trump mendorong pembelian pesawat komersial. Foto: REUTERS/Kylie Cooper',
+    ]);
+  });
+
   it('leaves a real subheading or paragraph after a photo alone', () => {
-    const root = container('<p><img src="a.jpg"></p><h3>Putusan MK dan MA</h3><p><img src="b.jpg"></p><p>Ia mengatakan foto itu diambil kemarin.</p>');
+    const root = container('<p><img src="a.jpg"></p><h3>Putusan MK dan MA</h3><p><img src="b.jpg"></p><p>Ia mengatakan foto itu diambil kemarin.</p>' +
+        '<p><img src="c.jpg"></p><p>Ia menjelaskan isinya. Foto: yang beredar itu palsu, kata polisi. Penyelidikan masih berjalan.</p>');
     expect(joinCaptions(root)).toBe(0);
     expect(root.querySelector('h3')?.textContent).toBe('Putusan MK dan MA');
   });
