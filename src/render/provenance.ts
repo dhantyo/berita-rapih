@@ -12,7 +12,7 @@ import { safeQueryAll, textKey } from '../dom.ts';
 const BLOCK_SEL = 'p,h1,h2,h3,h4,h5,h6,li,ul,ol,div,section,article,aside,header,footer,main,nav,table,thead,tbody,tr,td,th,blockquote,figure,figcaption,pre,dl,dt,dd,form,hr,details,summary';
 /** Never part of what a reader reads. */
 const SKIP_SEL = 'script,style,noscript,template,svg,iframe,head,video,audio,canvas,select,option,textarea,object,embed';
-const LAZY = ['data-src', 'data-original', 'data-lazy-src', 'data-srcset', 'srcset'];
+const LAZY = ['data-src', 'data-original', 'data-lazy-src', 'data-lazy', 'data-srcset', 'srcset'];
 
 export interface Leaf {
   el: Element;

@@ -303,3 +303,24 @@ describe('AMP photos inside the article (amp.dw.com)', () => {
     expect(container.querySelector('img')).toBeNull();
   });
 });
+
+describe('Detik desktop photo stories (Slick slider)', () => {
+  const url = 'https://news.detik.com/foto-news/d-8809196/kilas-mei';
+  const slide = (attr: string, file: string, cap: string) =>
+    `<figure><img alt="x" ${attr}="https://awsimages.detik.net.id/${file}.jpeg?w=700"><figcaption>${cap} Foto: A/detikFoto</figcaption></figure>`;
+
+  it('loads lazy slides (data-lazy) and drops the cover repeated as photo 1', () => {
+    const doc = documentFromHtml('<body></body>', url);
+    const container = doc.createElement('div');
+    container.innerHTML =
+      '<p>Mei 2026 diwarnai penggerebekan markas judi online internasional dan wabah hantavirus.</p>' +
+      `<div id="slider-foto__detail">${slide('src', 'a', 'Satu.')}${slide('data-lazy', 'a', 'Satu.')}${slide('data-lazy', 'b', 'Dua.')}</div>`;
+    const rule = findRule(rules, new URL(url)) as ResolvedRule;
+    expect(rule.id).toBe('detik');
+    clean(container, rule, rules, [], new URL(url));
+    expect([...container.querySelectorAll('img')].map((i) => i.getAttribute('src'))).toEqual([
+      'https://awsimages.detik.net.id/a.jpeg?w=700',
+      'https://awsimages.detik.net.id/b.jpeg?w=700',
+    ]);
+  });
+});
