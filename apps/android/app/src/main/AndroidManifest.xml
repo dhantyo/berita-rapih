@@ -69,6 +69,7 @@
                 <data android:host="mediaindonesia.com" />
                 <data android:host="*.mediaindonesia.com" />
                 <data android:host="*.merdeka.com" />
+                <data android:host="*.nbcnews.com" />
                 <data android:host="newrepublic.com" />
                 <data android:host="*.newrepublic.com" />
                 <data android:host="*.newsweek.com" />

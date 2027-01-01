@@ -6,6 +6,7 @@ The first four releases were published as 0.1.0-beta.1 to beta.4 and renamed on 
 
 ## [Unreleased]
 
+- New site: **NBC News** (nbcnews.com), from a reader's draft. Every section works; ads and the "For Subscribers" box in the middle of the story are removed, and the photos between the parts of the story stay.
 - Detik photo stories (detikFoto, detikHot): on phones each photo's text now shows as a small caption under the photo instead of a big bold heading, and the first photo no longer appears twice. On desktop, the photos further down the story now load instead of showing only their description.
 - ANTARA: the header shows the ANTARA logo again instead of the small anniversary badge beside it, on phones and on desktop.
 

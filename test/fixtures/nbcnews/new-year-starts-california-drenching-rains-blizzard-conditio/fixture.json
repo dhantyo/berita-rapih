@@ -1,0 +1,16 @@
+{
+  "url": "https://www.nbcnews.com/weather/storms/new-year-starts-california-drenching-rains-blizzard-conditions-mountai-rcna617347",
+  "capturedAt": "2027-01-01T20:28:29.532Z",
+  "pages": {},
+  "expect": {
+    "ok": true,
+    "source": "rule",
+    "pages": 1,
+    "chars": 6378,
+    "title": "Rose Bowl postponed to Saturday as severe storms batter California",
+    "absent": [
+      "FOR SUBSCRIBERS",
+      "For Subscribers"
+    ]
+  }
+}
